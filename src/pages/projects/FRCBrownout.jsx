@@ -36,7 +36,7 @@ export default function FRCBrownout() {
       backTo="/team/frc-robots"
       backLabel="FRC Robots"
       tag="FRC Team 5414 · 2024 Season"
-      title='2024, "Brownout"'
+      title="Brownout"
       heroImage={img('/images/brownout robot frc.jpg')}
       software={['Onshape CAD', 'Prototyping', '3D Printing', 'CNC Router', 'Shop Tools']}
       roles={['Technical Team Captain', 'Mechanical Designer', 'Fabrication Lead']}

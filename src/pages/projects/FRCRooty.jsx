@@ -38,7 +38,7 @@ export default function FRCRooty() {
       backTo="/team/frc-robots"
       backLabel="FRC Robots"
       tag="FRC Team 5414 · 2023 Season"
-      title='2023, "Rooty"'
+      title="Rooty"
       heroImage={img('/images/rooty frc robot.jpg')}
       software={['Onshape CAD', 'Prototyping', '3D Printing', 'CNC Router', 'Shop Tools']}
       roles={['Technical Team Captain', 'Mechanical Designer', 'Fabrication Lead']}

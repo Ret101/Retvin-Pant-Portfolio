@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import { projectSequence, featuredProjects } from '../data/projects'
+import { thumb } from '../img'
 
 export default function ProjectNav() {
   const path = useLocation().pathname.replace(/\/$/, '') || '/'
@@ -38,7 +39,7 @@ export default function ProjectNav() {
         {others.map(p => (
           <Link key={p.to} to={p.to} className="project-nav-card">
             <div className="project-nav-thumb">
-              <img src={p.image} alt="" loading="lazy" />
+              <img src={thumb(p.image)} alt="" loading="lazy" />
             </div>
             <span className="project-nav-card-title">{p.title}</span>
             <span className="project-nav-tag">{p.tag}</span>

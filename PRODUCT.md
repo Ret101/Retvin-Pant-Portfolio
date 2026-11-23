@@ -15,7 +15,7 @@ Two audiences, weighted equally:
 
 ## Product Purpose
 
-A personal engineering portfolio for Retvin Pant, a Mechanical Engineering student at UT Austin (Minor in Business, graduating December 2027). It exists to land mechanical and product design roles. Success: a recruiter downloads the resume or reaches out; an engineer finishes a project page convinced the work is real and the reasoning is sound.
+A personal engineering portfolio for Retvin Pant, a Mechanical Engineering student at UT Austin (Minor in Business, graduating May 2028). It exists to land mechanical and product design roles. Success: a recruiter downloads the resume or reaches out; an engineer finishes a project page convinced the work is real and the reasoning is sound.
 
 ## Positioning
 

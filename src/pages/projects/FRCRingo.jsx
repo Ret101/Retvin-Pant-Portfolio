@@ -33,7 +33,7 @@ export default function FRCRingo() {
       backTo="/team/frc-robots"
       backLabel="FRC Robots"
       tag="FRC Team 5414 · 2024 Season"
-      title='2024, "Ringo"'
+      title="Ringo"
       heroImage={img('/images/ringo frc robot driving.webp')}
       software={['Onshape CAD', 'Prototyping', '3D Printing', 'CNC Router', 'Shop Tools']}
       roles={['Technical Team Captain', 'Mechanical Designer', 'Fabrication Lead']}

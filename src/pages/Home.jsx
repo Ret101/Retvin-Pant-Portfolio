@@ -6,7 +6,8 @@ import HeroBackdrop, { slides, useSlide } from '../components/HeroBackdrop'
 import ScrollReveal from '../components/ScrollReveal'
 import { projectSequence, startHere } from '../data/projects'
 import { industry, research, team, personal } from '../data/listings'
-import img from '../img'
+import img, { thumb } from '../img'
+import HowIDesign from '../components/HowIDesign'
 
 const categories = [
   { to: '/industry', title: 'Industry & Research', count: industry.length + research.length, image: img('/images/spring steel wheel.jpg') },
@@ -67,10 +68,11 @@ const record = [
 ]
 
 const stats = [
-  { value: String(record.find(g => g.group === 'Internships and research').rows.length + record.find(g => g.group === 'Next').rows.length), label: 'internships and research roles, including Tesla and Boeing' },
+  { value: String(record.find(g => g.group === 'Internships and research').rows.length), label: 'internships and research roles, with Tesla and Boeing next' },
   { value: '3', label: 'teams led: Baja co-captain, SAE chapter chair, FRC technical captain' },
-  { value: String(projectSequence.length), label: 'projects documented, each with the reasoning behind it' },
+  { value: '6+', label: 'years building competition hardware, from FRC robots to a Baja car' },
 ]
+
 
 const bajaFrames = ['DSC05747', 'DSC05821', 'DSC05807', 'DSC05843', 'DSC05825', 'DSC05899', 'DSC05774', 'DSC05988']
 
@@ -93,7 +95,7 @@ function WorkIndex() {
                     onMouseEnter={() => setActive(p.to)}
                     onFocus={() => setActive(p.to)}
                   >
-                    <img className="work-row-thumb" src={p.image} alt="" loading="lazy" />
+                    <img className="work-row-thumb" src={thumb(p.image)} alt="" loading="lazy" />
                     <span className="work-row-title">{p.title}</span>
                     <span className="work-row-tag">{p.tag}</span>
                   </Link>
@@ -106,15 +108,7 @@ function WorkIndex() {
 
       <div className="work-preview" aria-hidden="true">
         <div className="work-preview-frame">
-          {projectSequence.map(p => (
-            <img
-              key={p.to}
-              src={p.image}
-              alt=""
-              loading="lazy"
-              className={p.to === current.to ? 'is-shown' : ''}
-            />
-          ))}
+          <img key={current.to} src={thumb(current.image)} alt="" className="is-shown" />
         </div>
         <p className="work-preview-caption">
           <strong>{current.title}.</strong> {current.blurb}
@@ -153,16 +147,15 @@ export default function Home() {
             </div>
             <p className="pit-lead">
               I'm Retvin Pant, a mechanical engineering student at UT Austin who designs hardware from
-              concept to competition, from lunar rover wheels to race car suspension. My analysis and
-              manufacturing experience means I design parts that survive their loads and can actually be
-              built. Most recently at Daikin, I designed four material-handling systems and the robot
-              tooling for an automated heat exchanger manufacturing cell.
+              concept to competition, from lunar rover wheels to race car suspension. Most recently at
+              Daikin, I designed four material-handling systems and the robot tooling for an automated
+              heat exchanger manufacturing cell.
             </p>
             <div className="pit-edu">
               <img src={img('/images/ut austin logo.png')} alt="" width="44" height="44" />
               <p>
                 <strong>B.S. Mechanical Engineering, UT Austin</strong>
-                <span>Minor in Business · 2024 to December 2027</span>
+                <span>Minor in Business · 2024 to May 2028</span>
               </p>
             </div>
             <div className="pit-actions">
@@ -189,7 +182,7 @@ export default function Home() {
           <nav className="bento-tiles" aria-label="Project categories">
             {categories.map(c => (
               <Link key={c.to} to={c.to} className="glass bento-tile">
-                <img src={c.image} alt="" loading="lazy" />
+                <img src={thumb(c.image)} alt="" loading="lazy" />
                 <span className="bento-tile-text">
                   <span className="bento-tile-title">{c.title}</span>
                   <span className="bento-tile-count">{c.count} projects</span>
@@ -200,7 +193,7 @@ export default function Home() {
           </nav>
         </div>
         <div className="pit-slides container">
-          <Link to={slides[slide].to} className="pit-slide-label">{slides[slide].label}</Link>
+          <Link to={slides[slide].to} className="pit-slide-label">In the background: {slides[slide].label}</Link>
           <div className="pit-dots">
             {slides.map((s, i) => (
               <button
@@ -256,7 +249,7 @@ export default function Home() {
             return (
               <ScrollReveal key={to} delay={i + 1} className="start-card-wrap">
                 <Link to={to} className="start-card">
-                  <span className="start-card-media"><img src={p.image} alt="" loading="lazy" /></span>
+                  <span className="start-card-media"><img src={thumb(p.image)} alt="" loading="lazy" /></span>
                   <span className="start-card-body">
                     <span className="start-card-tag">{p.tag}</span>
                     <span className="start-card-title">{p.title}</span>
@@ -270,12 +263,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* How I design: one part from idea to hardware */}
+      <section className="section container" aria-labelledby="how-i-design">
+        <div className="bento-panel">
+          <HowIDesign />
+        </div>
+      </section>
+
       {/* The work */}
       <section id="work" className="section container">
         <div className="bento-panel">
         <ScrollReveal className="section-head">
           <h2>The work</h2>
-          <p>All eighteen projects, each with the reasoning behind it and what I would change next time.</p>
+          <p>Every write-up, grouped by where the work happened, with the reasoning behind it and what I would change next time.</p>
         </ScrollReveal>
         <WorkIndex />
         </div>
@@ -391,7 +391,7 @@ export default function Home() {
           </ul>
 
           <p className="about-seeking">
-            <span className="plate plate-mid plate-next">Looking for mechanical and product design roles</span>
+            <span className="plate plate-mid">Looking for full-time mechanical and product design roles from May 2028</span>
           </p>
           <div className="about-school">
             <img src={img('/images/ut austin logo.png')} alt="" width="52" height="52" />
@@ -401,7 +401,7 @@ export default function Home() {
             </p>
             <span className="about-grad">
               <span className="about-grad-label">Graduating</span>
-              <span className="plate about-grad-date">Dec 2027</span>
+              <span className="plate about-grad-date">May 2028</span>
             </span>
           </div>
 

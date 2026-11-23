@@ -4,13 +4,21 @@ import ScrollReveal from './ScrollReveal'
 import InProgressBadge from './InProgressBadge'
 import ComingSoonBadge from './ComingSoonBadge'
 import RestrictedBadge from './RestrictedBadge'
+import { thumb } from '../img'
 
 // A project as a card: the picture on top, the words beneath, the whole card is the link.
 export default function ProjectCard({ image, tag, title, description, result, to, delay = 0, inProgress, comingSoon, restricted, restrictedLabel, imageStyle }) {
   const inner = (
     <article className="project-card">
       <div className="project-card-media">
-        <img src={image} alt={title} style={imageStyle} loading="lazy" />
+        <img
+          src={thumb(image)}
+          alt={title}
+          style={imageStyle}
+          loading="lazy"
+          // if a thumbnail copy was never made, show the original instead of a broken image
+          onError={e => { if (!e.currentTarget.dataset.fallback) { e.currentTarget.dataset.fallback = '1'; e.currentTarget.src = image } }}
+        />
       </div>
       <div className="project-card-body">
         <h3 className="project-card-title">{title}</h3>

@@ -24,7 +24,7 @@ const skillCategories = [
         <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
       </svg>
     ),
-    skills: ['GD&T', 'Technical Drawing', 'Tolerance Stack-Up', 'DFM / DFA', 'Prototyping → Test → Iterate', 'Design Reviews', 'Jig & Fixture Design', 'Poka-Yoke', 'Robotic Cell Design / Layout', 'End-of-Arm Tooling (EOAT) Design', 'Material Handling Design', 'Concept Sketching / Ideation'],
+    skills: ['GD&T', 'Technical Drawing', 'Tolerance Stack-Up', 'DFM / DFA', 'Jig & Fixture Design', 'Poka-Yoke', 'Robotic Cell Design / Layout', 'End-of-Arm Tooling (EOAT) Design', 'Material Handling Design', 'Concept Sketching / Ideation'],
   },
   {
     label: 'Analysis & Simulation',
@@ -47,7 +47,7 @@ const skillCategories = [
         <line x1="20" y1="12" x2="22" y2="12"/>
       </svg>
     ),
-    skills: ['3D Printing (FDM)', 'SLA 3D Printing', 'CNC Milling', 'Lathe', 'Waterjet', 'Sheet Metal Fabrication', 'Epoxy Coating', 'Soldering', 'PCB Assembly'],
+    skills: ['3D Printing (FDM, SLA)', 'CNC Milling', 'Lathe', 'Waterjet', 'Sheet Metal Fabrication', 'Soldering', 'PCB Assembly'],
   },
   {
     label: 'Programming',
@@ -57,7 +57,7 @@ const skillCategories = [
         <polyline points="8 6 2 12 8 18"/>
       </svg>
     ),
-    skills: ['Python', 'MATLAB', 'Arduino', 'G-Code', 'OpenCV', 'PyQt5', 'FANUC RoboGuide', 'ESP-NOW', 'Serial Communication', 'Git'],
+    skills: ['Python', 'MATLAB', 'Arduino', 'G-Code', 'OpenCV', 'PyQt5', 'FANUC RoboGuide', 'ESP-NOW', 'Git'],
   },
   {
     label: 'Tools & Methods',
@@ -66,7 +66,7 @@ const skillCategories = [
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
       </svg>
     ),
-    skills: ['Excel / Spreadsheet Modeling', 'Technical Writing', 'Root Cause Analysis', 'DFMEA', 'BOM Management', 'Trade Show Demos', 'Cost & ROI Analysis'],
+    skills: ['Excel / Spreadsheet Modeling', 'Technical Writing', 'Root Cause Analysis', 'DFMEA', 'BOM Management', 'Cost & ROI Analysis'],
   },
   {
     label: 'Leadership',
@@ -78,7 +78,7 @@ const skillCategories = [
         <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
     ),
-    skills: ['Team Management', 'Project Planning', 'Stakeholder Communication', 'Mentorship', 'Technical Presentations', 'Cross-functional Collaboration', 'Scheduling', 'Budget Management', 'Project Scheduling (Gantt)'],
+    skills: ['Team Management', 'Technical Presentations', 'Budget Management', 'Project Scheduling (Gantt)'],
   },
 ]
 
@@ -213,7 +213,7 @@ export default function Skills() {
               <div className="marquee-outer">
                 <div className="marquee-track">
                   {[...tools, ...tools].map((t, i) => (
-                    <div key={i} className="marquee-badge">
+                    <div key={i} className="marquee-badge" aria-hidden={i >= tools.length || undefined}>
                                             <span className="marquee-badge-name">{t.name}</span>
                     </div>
                   ))}

@@ -1109,6 +1109,8 @@ html { scrollbar-color: var(--board-4) var(--board); }
   margin-top: 24px;
 }
 .lesson-card { background: var(--board-2); padding: 22px 24px; }
+.lessons-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .lessons-grid.is-three { grid-template-columns: 1fr; } }
 .lesson-card-key { grid-column: 1 / -1; background: var(--ink); color: var(--ink-on-plate); }
 .lesson-card-key .lesson-card-title,
 .lesson-card-key p { color: var(--ink-on-plate) !important; }
@@ -1970,4 +1972,142 @@ img.zoomable:active { transform: scale(0.99); }
   .build-grid figure, .build-grid figure.is-wide { grid-column: span 1; }
   .build-grid figure:last-child:nth-child(odd) { grid-column: span 2; }
   .build-grid figure.is-wide img { aspect-ratio: 3 / 4; }
+  /* CAD renders stay landscape on phones; cropping them to portrait loses the part */
+  .build-grid figure.is-cad { grid-column: span 2; }
+  .build-grid figure.is-cad img { aspect-ratio: 4 / 3; }
+}
+
+/* ===== How I design (home): one part as five linked steps ===== */
+.how-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: 24px; }
+.how-head h2 { font-size: var(--step-head); margin: 0 0 8px; }
+.how-head p { color: var(--ink-soft); margin: 0; }
+.how-switch { display: inline-flex; gap: 4px; padding: 4px; background: var(--board-3); }
+.how-switch button { border: 0; background: none; padding: 0 16px; min-height: 44px; font: inherit; font-weight: 700; font-size: var(--step-small); color: var(--ink-soft); cursor: pointer; transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 160ms var(--ease-out); }
+.how-switch button.is-on { background: var(--ink); color: var(--ink-on-plate); }
+.how-switch button:active { transform: scale(0.97); }
+.how-switch button:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.how-steps li { min-width: 0; animation: how-in 420ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes how-in { from { opacity: 0; transform: translateY(8px); } }
+.how-step { display: flex; flex-direction: column; gap: 10px; height: 100%; color: inherit; text-decoration: none; }
+.how-step-media { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--r-media); overflow: hidden; background: #f2f2f0; }
+.how-step-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1)); transition: transform 400ms var(--ease-out); }
+.how-step-media img.is-contain { object-fit: contain; padding: 6%; }
+.how-step-media.is-figure { background: var(--board-3); }
+.how-step-figure { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); }
+.how-step-stage { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: var(--step-body); letter-spacing: -0.02em; color: var(--ink); }
+.how-step-stage .plate { font-size: 0.85rem; min-width: 1.8em; text-align: center; }
+.how-step-text { font-size: var(--step-small); color: var(--ink-soft); line-height: 1.45; }
+@media (hover: hover) { .how-step:hover .how-step-media img { transform: scale(calc(var(--zoom, 1) * 1.04)); } .how-step:hover .how-step-stage { color: var(--blue-text); } }
+.how-step:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 4px; }
+.how-more { display: inline-flex; margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .how-steps li { animation: none; } .how-step-media img { transition: none; } }
+@media (max-width: 900px) {
+  .how-steps { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(200px, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .how-steps li { scroll-snap-align: start; }
+}
+
+/* ===== Suspension clips (Control Arms) ===== */
+.motion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.motion-grid figure { margin: 0; min-width: 0; }
+.motion-grid figure.is-wide { grid-column: 1 / -1; }
+.motion-grid video { display: block; width: 100%; height: auto; border-radius: var(--r-media); background: #fff; }
+.motion-grid figure:not(.is-wide) video { aspect-ratio: 3 / 2; object-fit: contain; }
+.motion-grid figcaption { margin-top: 8px; font-size: var(--step-small); color: var(--ink-soft); }
+@media (max-width: 640px) { .motion-grid { grid-template-columns: 1fr; } }
+
+/* ===== Full car viewer (Longhorn Baja): list on the left, one render at a time ===== */
+.car-viewer { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: 14px; margin-top: 28px; }
+.car-viewer-list { display: flex; flex-direction: column; gap: 4px; }
+.car-viewer-list button { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 14px; min-height: 44px; border: 0; background: var(--board-2); color: var(--ink-soft); font: inherit; cursor: pointer; border-left: 3px solid transparent; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+.car-viewer-list button.has-rule { margin-top: 10px; }
+.car-viewer-list button strong { color: var(--ink); font-size: var(--step-small); font-weight: 800; }
+.car-viewer-list button span { font-size: 0.8125rem; line-height: 1.35; }
+.car-viewer-list button[aria-selected="true"] { background: var(--board-3); border-left-color: var(--burnt); }
+@media (hover: hover) { .car-viewer-list button:hover { background: var(--board-3); } }
+.car-viewer-list button:focus-visible, .car-viewer-views button:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.car-viewer-stage { margin: 0; min-width: 0; background: #fff; border-radius: var(--r-media); overflow: hidden; display: flex; flex-direction: column; }
+.car-viewer-stage img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; padding: 4%; animation: car-in 260ms var(--ease-out); }
+@keyframes car-in { from { opacity: 0; } }
+.car-viewer-views { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px 12px; }
+.car-viewer-views button { min-height: 36px; padding: 0 12px; border: 0; background: #eceeef; color: #3d4248; font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+.car-viewer-views button[aria-pressed="true"] { background: #15171a; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .car-viewer-stage img { animation: none; } }
+@media (max-width: 760px) {
+  .car-viewer { grid-template-columns: 1fr; }
+  .car-viewer-list { flex-direction: row; overflow-x: auto; order: 2; padding-bottom: 4px; }
+  .car-viewer-list button { flex: none; border-left: 0; border-bottom: 3px solid transparent; }
+  .car-viewer-list button.has-rule { margin-top: 0; margin-left: 8px; }
+  .car-viewer-list button[aria-selected="true"] { border-bottom-color: var(--burnt); }
+}
+
+/* ===== Control arm FEA: load case and results tables, one slider per part ===== */
+.fea-table-wrap { overflow-x: auto; background: var(--board-2); border-radius: var(--r-tile); margin-top: 16px; }
+.fea-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: var(--step-small); }
+.fea-table.is-compact { min-width: 0; }
+@media (max-width: 640px) { .fea-table.is-compact th { white-space: normal; } .fea-table.is-compact th, .fea-table.is-compact td { padding: 10px 12px; } }
+.fea-table th { text-align: left; padding: 12px 16px; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--board-4); white-space: nowrap; }
+.fea-table td { padding: 10px 16px; color: var(--ink-soft); border-bottom: 1px solid var(--board-3); vertical-align: top; }
+.fea-table tr:last-child td { border-bottom: 0; }
+.fea-table td:first-child { color: var(--ink); font-weight: 600; }
+.fea-table .fea-sf { color: var(--ink); font-weight: 700; }
+.project-section .fea-notes { margin: 20px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: var(--step-small); line-height: 1.6; }
+.fea-notes li + li { margin-top: 6px; }
+.fea-callout { display: flex; gap: 20px; align-items: center; background: var(--board-2); border-radius: var(--r-tile); padding: clamp(16px, 2.2vw, 24px); margin-top: 20px; }
+.fea-callout-figure { flex: none; font-size: var(--step-head); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--burnt); }
+.project-section .fea-callout p { margin: 0; font-size: var(--step-small); line-height: 1.6; color: var(--ink-soft); }
+.fea-callout strong { color: var(--ink); }
+.project-section .fea-plots-intro { margin: 28px 0 0; }
+.project-section .fea-group-title { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.03em; margin: 32px 0 0; }
+.fea-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.fea-part-head { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 4px; }
+.fea-part { background: var(--board-2); border-radius: var(--r-tile); padding: clamp(14px, 1.8vw, 20px); min-width: 0; }
+.fea-part.is-wide { grid-column: 1 / -1; }
+.project-section .fea-part h5 { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 2px; color: var(--ink); }
+.project-section .fea-part > p { color: var(--ink-soft); font-size: var(--step-small); margin: 0; }
+.fea-part .doc-slider { margin-top: 10px; }
+@media (max-width: 760px) {
+  .fea-grid { grid-template-columns: 1fr; }
+  .fea-callout { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* ===== Review fixes ===== */
+/* Text that carries meaning shows at once; only the name plates keep their slot-in */
+.pit-lead, .pit-actions, .pit-edu, .pit-slides, .detail-title, .detail-tag { animation: none !important; }
+
+/* The rotating photo's label sits by the slide dots, away from the portrait, and says what it is */
+.pit-slides { justify-content: flex-end; }
+
+/* Orange is kept for what is next or live: the Next plate, the timeline and the Baja section */
+.page-count, .start-card-result { background: var(--board-3); color: var(--ink) !important; }
+
+/* Work index preview: one image at a time, fading in */
+.work-preview-frame img.is-shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-preview-frame img.is-shown { animation: preview-in 240ms ease both; }
+}
+@keyframes preview-in { from { opacity: 0; } }
+
+/* Footer links are easy to tap */
+.footer-meta nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Phones: name and intro first, then a shorter photo */
+@media (max-width: 900px) {
+  .bento-intro { order: -1; }
+  .bento-photo { max-width: none; padding: 10px; }
+  .bento-photo img { aspect-ratio: 16 / 10; height: auto; object-position: 40% 28%; }
+}
+
+/* Baja: 2025–26 car at a glance */
+.glance-card { margin-bottom: 64px; }
+.glance-card .spec-tile-value { white-space: normal; }
+.glance-results { margin-top: 32px; }
+.fea-table.is-results { min-width: 620px; }
+.fea-table.is-results th { white-space: normal; vertical-align: bottom; }
+.fea-table.is-results th, .fea-table.is-results td { padding-left: 12px; padding-right: 12px; }
+.fea-table.is-results td:first-child { min-width: 9.5em; }
+@media (max-width: 640px) {
+  .glance-card .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+  .glance-results .stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .glance-results .stat-card { padding: 0; }
 }

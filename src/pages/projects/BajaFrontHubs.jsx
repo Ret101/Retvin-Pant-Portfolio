@@ -3,7 +3,28 @@ import ScrollReveal from '../../components/ScrollReveal'
 import StickyTOC from '../../components/StickyTOC'
 import Gallery from '../../components/Gallery'
 import { Link } from 'react-router-dom'
+import DocSlider from '../../components/DocSlider'
 import img from '../../img'
+
+// Raced-hub load cases (outside front wheel) and shoulder results, from the 2025-26 front hub FEA README
+const hubCases = [
+  { name: 'Cruise 1 g',             what: 'Sitting or driving straight on smooth ground',          fv: '534',  fx: '0',   fy: '0',   peak: '60',  nominal: '50',  sf: '5.5'  },
+  { name: 'Hard braking',           what: 'Straight-line braking at 0.8 friction',                 fv: '974',  fx: '780', fy: '0',   peak: '137', nominal: '117', sf: '2.4'  },
+  { name: 'Flat-track steering',    what: 'Cornering at the traction limit while braking',         fv: '1213', fx: '686', fy: '686', peak: '193', nominal: '158', sf: '1.75' },
+  { name: 'Bump, 3 g',              what: 'Straight-line hit on a bump at three times wheel load',  fv: '1601', fx: '0',   fy: '0',   peak: '180', nominal: '150', sf: '1.84' },
+  { name: 'Downhill trail braking', what: 'Braking into a corner on a downhill grade',             fv: '1599', fx: '904', fy: '904', peak: '254', nominal: '208', sf: '1.33' },
+]
+
+const hubPlots = [
+  { src: '/images/front-hub/fea/bc-overview.webp',    alt: 'Front hub supports and tire load', caption: 'Setup: (A) the 3204 double-row bearing holds the hub with spin left free, (B) the rotor bolts react the brake torque as the caliper does, (C) the tire force acts at the contact patch.' },
+  { src: '/images/front-hub/fea/vm-1-cruise.webp',    alt: 'Von Mises stress, cruise 1 g', caption: 'Cruise 1 g: von Mises stress. Everything away from the spindle shoulder is close to unloaded.' },
+  { src: '/images/front-hub/fea/vm-2-braking.webp',   alt: 'Von Mises stress, hard braking', caption: 'Hard braking: the braking force at the contact patch bends the spindle, peaking at the bearing shoulder.' },
+  { src: '/images/front-hub/fea/vm-3-steering.webp',  alt: 'Von Mises stress, flat-track steering', caption: 'Flat-track steering: cornering and braking together, still concentrated at the shoulder.' },
+  { src: '/images/front-hub/fea/vm-sim2-close.webp',  alt: 'Close-up of stress at the spindle bearing shoulder, flat-track steering', caption: 'Close-up of the shoulder in flat-track steering: the sharp Ø24 to Ø20 mm step where the bearing seats.' },
+  { src: '/images/front-hub/fea/vm-4-bump.webp',      alt: 'Von Mises stress, 3 g bump', caption: 'Bump, 3 g: a pure vertical hit, carried the same way through the spindle.' },
+  { src: '/images/front-hub/fea/vm-7-downhill.webp',  alt: 'Von Mises stress, downhill trail braking', caption: 'Downhill trail braking: the highest of these five cases, again at the shoulder.' },
+  { src: '/images/front-hub/fea/mesh-shoulder.webp',  alt: 'Mesh refined at the spindle shoulder', caption: 'Mesh refined at the shoulder, 192k nodes over the whole hub.' },
+]
 
 const toc = [
   { id: 'engineering-challenge', label: 'Engineering Challenge' },
@@ -13,8 +34,9 @@ const toc = [
   { id: 'design-priorities',     label: 'Design Priorities'     },
   { id: 'design-change',         label: 'Design Change'         },
   { id: 'fea',                   label: 'FEA, Original Design'  },
-  { id: 'assembly',              label: 'Assembly'              },
+  { id: 'fea-raced',             label: 'FEA, Raced Hub'        },
   { id: 'fatigue',               label: 'Fatigue Analysis'      },
+  { id: 'assembly',              label: 'Assembly'              },
   { id: 'related',               label: 'Related Parts'         },
 ]
 
@@ -38,7 +60,6 @@ export default function BajaFrontHubs() {
       heroStyle={{ backgroundPosition: 'center 45%' }}
       software={['SolidWorks CAD', 'Ansys Mechanical']}
       roles={['Vehicle Dynamics Lead']}
-      inProgress
     >
       <ScrollReveal>
         <div id="engineering-challenge" className="project-section intro-tile">
@@ -192,6 +213,82 @@ export default function BajaFrontHubs() {
       </ScrollReveal>
 
       <ScrollReveal>
+        <div id="fea-raced" className="project-section">
+          <h3>FEA of the Raced Hub</h3>
+          <p>
+            I ran Ansys Mechanical static structural and stress-life fatigue studies on the solid hub
+            that raced: 6061-T6 aluminum, 0.89 kg. Every load is applied at the tire contact patch,
+            292 mm below the hub axis on the wheel-centre plane, so braking and cornering forces carry
+            their real moments into the hub. The bearing is held at its centre with spin left free, and
+            the rotor bosses react the brake torque, as the caliper does on the car.
+          </p>
+          <div className="fea-table-wrap">
+            <table className="fea-table">
+              <thead>
+                <tr><th>Case</th><th>What it represents</th><th>Vertical (N)</th><th>Braking (N)</th><th>Lateral (N)</th></tr>
+              </thead>
+              <tbody>
+                {hubCases.map(c => (
+                  <tr key={c.name}><td>{c.name}</td><td>{c.what}</td><td>{c.fv}</td><td>{c.fx}</td><td>{c.fy}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <DocSlider title="Stress Plots" interval={7000} images={hubPlots.map(p => ({ src: img(p.src), alt: p.alt, caption: p.caption }))} />
+          <div className="fea-table-wrap">
+            <table className="fea-table">
+              <thead>
+                <tr><th>Case</th><th>Peak stress, as drawn (MPa)</th><th>Bending at the shoulder (MPa)</th><th>Yield SF</th></tr>
+              </thead>
+              <tbody>
+                {hubCases.map(c => (
+                  <tr key={c.name}><td>{c.name}</td><td>{c.peak}</td><td>{c.nominal}</td><td className="fea-sf">{c.sf}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="fea-notes">
+            <li><strong>The spindle's bearing shoulder governs.</strong> Every peak sits at the sharp step from Ø24 to Ø20 mm where the bearing seats. The flange, arms and rotor bosses stay at or below 81 MPa in every case, so the hub body has plenty of margin.</li>
+            <li>The safety factor uses the bending stress at the shoulder against the 276 MPa yield of 6061-T6, because the peak at a perfectly sharp modelled corner keeps rising as the mesh is refined.</li>
+          </ul>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <div id="fatigue" className="project-section split-section">
+          <div className="split-copy">
+            <h3>Fatigue Analysis</h3>
+            <p>
+              The hub spins, so the shoulder sees one fully reversed bending cycle for every wheel
+              revolution, about 22,000 an hour. I ran a stress-life fatigue study in Ansys for each
+              load case, using a fatigue strength factor of 0.80 for the machined surface.
+            </p>
+            <p>
+              Assuming the car spends a few percent of its wheel revolutions at 50 to 60% of the
+              spreadsheet loads, the best estimate is <strong>about 5 to 15 hours of hard driving</strong> before
+              a crack starts at the shoulder. That number carries roughly 3 to 10 times uncertainty,
+              from generic S-N data and a duty cycle we have not measured yet.
+            </p>
+            <div className="lessons-grid">
+              <div className="lesson-card lesson-card-key">
+                <h4 className="lesson-card-title">Size a Spinning Spindle for Fatigue</h4>
+                <span className="lesson-card-tag">Next Hub</span>
+                <p>
+                  Static strength was not the limit; fatigue at the bearing shoulder is. The next hub should
+                  be designed around that step, and measuring the real duty cycle on the car will tighten
+                  the life estimate.
+                </p>
+              </div>
+            </div>
+          </div>
+          <figure className="split-media">
+            <img src={img('/images/front-hub/fea/g06-life-vs-usage.webp')} alt="Expected hub life in hours against how much of the time the car is driven hard, for three modelling assumptions" loading="lazy" style={{ background: '#fff' }} />
+            <figcaption>Expected life against how hard the car is driven, at about 22,000 wheel revolutions an hour, for three modelling assumptions.</figcaption>
+          </figure>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal>
         <div id="assembly" className="project-section">
           <h3>Assembly</h3>
           <p>
@@ -207,16 +304,6 @@ export default function BajaFrontHubs() {
             <img src={img('/images/front-hub/upright-hub-assembly.webp')} alt="Front hub pressed into the upright bearing, with brake rotor and wheel studs" loading="lazy" style={{ height: 420 }} />
             <img src={img('/images/front-hub/front-corner-installed.webp')} alt="Front corner installed on the car: upright, hub, rotor, caliper and control arms" loading="lazy" style={{ height: 420 }} />
           </div>
-        </div>
-      </ScrollReveal>
-
-      <ScrollReveal>
-        <div id="fatigue" className="project-section">
-          <h3>Fatigue Analysis</h3>
-          <p>
-            The fatigue life estimate, including the load cycles and Marin factors used to correct
-            the endurance limit, is being added.
-          </p>
         </div>
       </ScrollReveal>
 

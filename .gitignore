@@ -14,3 +14,6 @@ dist/
 
 # Original ASME report: its cover has contact emails and a signature. The site uses the cleaned copy.
 public/documents/ASME FIRE Report.pdf
+
+# Thumbnail copies made at build time by scripts/thumbs.mjs
+public/images/w/

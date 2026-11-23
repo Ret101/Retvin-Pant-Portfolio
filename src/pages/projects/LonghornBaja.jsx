@@ -1,31 +1,44 @@
 import { Link } from 'react-router-dom'
-import { useReducedMotion } from 'framer-motion'
 import { FiDownload, FiArrowRight, FiArrowUpRight } from 'react-icons/fi'
 import ScrollReveal from '../../components/ScrollReveal'
 import StatRow from '../../components/StatRow'
 import ProjectCard from '../../components/ProjectCard'
 import StickyTOC from '../../components/StickyTOC'
 import ProjectNav from '../../components/ProjectNav'
+import FullCarIntegration from '../../components/FullCarIntegration'
 import img from '../../img'
 
 const toc = [
-  { id: 'overview',                label: 'Overview'                },
-  { id: 'leadership',              label: 'Leadership'              },
-  { id: 'vehicle-25-26',           label: "25'–26' Vehicle"         },
-  { id: 'design-philosophy',       label: 'Design Philosophy'       },
-  { id: 'engineering-constraints', label: 'Engineering Constraints' },
-  { id: 'geometry-simulation',     label: 'Geometry & Simulation'   },
-  { id: 'system-integration',      label: 'Integration & Targets'   },
-  { id: 'parts',                   label: 'Parts I Worked On'       },
-  { id: 'season-results',          label: 'Season Results'          },
-  { id: 'drb',                     label: 'Design Review'           },
-  { id: 'vehicle-26-27',           label: "26'–27' Vehicle"         },
+  { id: 'overview',           label: 'Overview'             },
+  { id: 'at-a-glance',        label: '2025–26 Car'          },
+  { id: 'parts',              label: 'Parts I Worked On'    },
+  { id: 'design-philosophy',  label: 'Design Philosophy'    },
+  { id: 'system-integration', label: 'Full Car Integration' },
+  { id: 'leadership',         label: 'Leadership'           },
+  { id: 'season-results',     label: 'Season Story'         },
+  { id: 'vehicle-26-27',      label: '2026–27 Vehicle'      },
 ]
 
 const teamStats = [
   { value: 'Co-Founder', label: 'Team Role' },
   { value: 'Co-Captain', label: 'Leadership' },
   { value: 'Vehicle Dynamics Lead', label: 'Technical Lead' },
+]
+
+// 2025–26 car at a glance
+const carSpecs = [
+  ['72.5 in', 'Wheelbase'],
+  ['56.77 in', 'Track width (F/R)'],
+  ['12 in', 'Wheel travel'],
+  ['Kohler + CVT', 'Engine and drive'],
+  ['Wishbone / trailing arm', 'Suspension (F/R)'],
+]
+
+const seasonResults = [
+  { value: '65th / 83', label: 'Overall finish' },
+  { value: 'Passed', label: 'Technical inspection' },
+  { value: 'Passed', label: 'Dynamic brake check' },
+  { value: '3 laps', label: 'Endurance completed' },
 ]
 
 const philosophy = [
@@ -35,22 +48,12 @@ const philosophy = [
   { title: 'Serviceability', text: 'Critical outboard components easy to reach and replace, fewer fastener sizes, and quick fasteners wherever possible.' },
 ]
 
+// The constraints the priorities were set against, one line each
 const constraints = [
-  { title: 'Spec Engine', text: 'Every team runs the same competition-mandated engine, so performance comes from chassis and dynamics, not horsepower.' },
-  { title: 'No Legacy Vehicle', text: 'All geometry derived from first principles, with no previous car to reference.' },
-  { title: 'Competition Durability', text: 'Suspension must survive endurance, impact, and service loads.' },
-  { title: 'Cross-Team Packaging', text: 'Steering, drivetrain, and chassis share common hardpoints with no margin for error.' },
-]
-
-const specGroups = [
-  {
-    title: 'Vehicle',
-    specs: [
-      ['Wheelbase', '72.5 in'],
-      ['Track Width (F/R)', '56.77 in'],
-      ['Wheel Travel', '12 in'],
-    ],
-  },
+  { title: 'Spec engine', text: 'Same engine for every team, so performance comes from chassis and dynamics.' },
+  { title: 'No legacy car', text: 'Every hardpoint derived from first principles, with no previous car to reference.' },
+  { title: 'Competition durability', text: 'Suspension must survive endurance, impact and service loads.' },
+  { title: 'Shared hardpoints', text: 'Steering, drivetrain and chassis share common hardpoints with no margin for error.' },
 ]
 
 const goals2627 = [
@@ -60,16 +63,9 @@ const goals2627 = [
   { tag: 'Durability', title: 'Two Competitions, Five Months of Testing', text: 'Parts sized to survive both Williamsport and Michigan 2027 plus roughly five months of testing.' },
 ]
 
-const seasonResults = [
-  { value: '65th / 83', label: 'Overall Finish' },
-  { value: 'Passed', label: 'Technical Inspection' },
-  { value: 'Passed', label: 'Dynamic Brake Check' },
-  { value: '3 Laps', label: 'Endurance Completed' },
-]
-
 const subprojects25 = [
   {
-    image: img('/images/Trailing Arm Images/WhatsApp Image 2026-10-03 at 5.46.39 PM (6).jpeg'),
+    image: img('/images/Trailing Arm Images/trailing-arms-installed.jpeg'),
     title: 'Control Arms',
     description: 'Load-path optimized suspension links sized against max cornering, bump, and combined load cases. Geometry fixed by master sketch; structural cross-section driven by FEA.',
     to: '/baja/control-arms',
@@ -83,9 +79,8 @@ const subprojects25 = [
   {
     image: img('/images/front-hub/upright-hub-assembly.webp'),
     title: 'Front Hub',
-    description: 'Packages the wheel bearing, brake rotor and ball joint mounts within the master sketch hardpoints. Redesigned to a solid hub after a missed fillet left 0.02 in of material.',
+    description: 'Packages the wheel bearing, brake rotor and ball joint mounts within the master sketch hardpoints. Redesigned to a solid hub after a missed fillet left 0.02 in of material, then checked with static and fatigue FEA.',
     to: '/baja/front-hubs',
-    inProgress: true,
   },
   {
     image: img('/images/CV Axle Modification.jpeg'),
@@ -102,8 +97,10 @@ const subprojects25 = [
   },
 ]
 
+const bodyText = { color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760 }
+const bulletList = { color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 2, fontSize: 'var(--step-body)', maxWidth: 860 }
+
 export default function LonghornBaja() {
-  const reduceMotion = useReducedMotion()
   return (
     <div className="page-wrapper">
       <StickyTOC sections={toc} />
@@ -119,11 +116,11 @@ export default function LonghornBaja() {
         </figure>
       </header>
 
-      {/* ── Team Overview ── */}
+      {/* ── Intro and roles ── */}
       <section id="overview" className="projects-section" style={{ paddingTop: 40, paddingBottom: 0 }}>
         <div className="container">
           <ScrollReveal>
-            <p style={{ color: 'var(--text-secondary)', marginBottom: 16, maxWidth: 700, fontSize: 'var(--step-body)', lineHeight: 1.75 }}>
+            <p style={{ ...bodyText, maxWidth: 700, marginBottom: 16 }}>
               I co-founded Longhorn Baja Racing and serve as Co-Captain and Vehicle Dynamics &amp; Vehicle
               Systems Lead. For the team's first competition vehicle I was responsible for end-to-end vehicle
               architecture: suspension geometry, kinematic targets, and cross-team packaging and integration
@@ -139,20 +136,6 @@ export default function LonghornBaja() {
           <ScrollReveal>
             <StatRow stats={teamStats} />
           </ScrollReveal>
-
-          <ScrollReveal>
-            <div id="leadership" className="project-section" style={{ marginBottom: 0 }}>
-              <h3 style={{ fontSize: '1.6rem' }}>Leadership &amp; Team Development</h3>
-              <ul style={{ color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 2, fontSize: 'var(--step-body)' }}>
-                <li>Co-founded the team and, as Co-Captain, led it through its first full design cycle to its first competition</li>
-                <li>Worked with UT Austin administration to establish the new team and support its operations as a student organization</li>
-                <li>Led CAD trainings to bring new members up to speed on the team's design tools and workflow</li>
-                <li>Guided design development across subsystems, reviewing designs as they progressed from concept to manufacturing</li>
-                <li>Led the team's progress on the Design Review Briefing (DRB) submitted for competition</li>
-                <li>Owned cross-team packaging and integration for all subsystems, coordinating chassis, drivetrain, steering, and hubs</li>
-              </ul>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 
@@ -160,92 +143,16 @@ export default function LonghornBaja() {
       <section id="vehicle-25-26" className="projects-section" style={{ paddingTop: 48 }}>
         <div className="container">
           <ScrollReveal>
-            <div className="section-marker" style={{ marginBottom: 16 }}>
-              <div className="section-marker-inner">25'–26' Vehicle</div>
-            </div>
-          </ScrollReveal>
-
-          {/* Overview: text left, floating render right */}
-          <ScrollReveal>
-            <div style={{ display: 'flex', gap: 48, alignItems: 'center', marginBottom: 56, flexWrap: 'wrap' }}>
-              <div style={{ flex: '1 1 320px', minWidth: 0 }}>
-                <h3 style={{ marginBottom: 16, textTransform: 'none', letterSpacing: 0 }}>First Competition Car</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, marginBottom: 20 }}>
-                  The 25'–26' car is Longhorn Baja's first full competition vehicle, designed from scratch
-                  targeting the SAE Baja competition in Ohio. Every hardpoint, load case, and design
-                  target was derived from first principles with no prior baseline to build from.
-                </p>
-                <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, marginBottom: 12 }}>
-                  Vehicle architecture and subsystem layout defined under system-level integration constraints to ensure compatibility across all major design domains.
-                </p>
-                <ul style={{ color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 2, fontSize: 'var(--step-body)' }}>
-                  <li><strong style={{ color: 'var(--text-primary)' }}>Chassis:</strong> Custom welded steel spaceframe</li>
-                  <li><strong style={{ color: 'var(--text-primary)' }}>Dynamics:</strong> Double wishbone front, semi-trailing arm rear, custom hubs and uprights</li>
-                  <li><strong style={{ color: 'var(--text-primary)' }}>Powertrain:</strong> Kohler engine with CVT, competition-mandated</li>
-                  <li><strong style={{ color: 'var(--text-primary)' }}>Electronics:</strong> Custom wiring harness, sensor integration, and power distribution</li>
-                  <li><strong style={{ color: 'var(--text-primary)' }}>Software:</strong> Driver-facing GUI for real-time vehicle data monitoring</li>
-                  <li><strong style={{ color: 'var(--text-primary)' }}>Ergonomics:</strong> Driver fitment, seating position, and control placement designed to competition rules</li>
-                </ul>
-              </div>
-              <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                <img
-                  src={img('/images/Car render 25-26 clear background.png')}
-                  alt="Longhorn Baja 25-26 car render"
-                  style={{ width: '100%', maxWidth: 500 }}
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div id="design-philosophy" className="project-section">
-              <h3 style={{ fontSize: '1.6rem' }}>Design Philosophy</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760 }}>
-                As a first-year team, the 25'–26' car was designed around four priorities, in order.
-              </p>
-              <div className="lessons-grid">
-                {philosophy.map((c, i) => (
-                  <div key={c.title} className="lesson-card">
-                    <h4 className="lesson-card-title">{c.title}</h4>
-                    <span className="lesson-card-tag">{`Priority ${i + 1}`}</span>
-                    <p>{c.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div id="engineering-constraints" className="project-section">
-              <h3 style={{ fontSize: '1.6rem' }}>Engineering Constraints</h3>
-              <div className="lessons-grid">
-                {constraints.map(c => (
-                  <div key={c.title} className="lesson-card">
-                    <h4 className="lesson-card-title">{c.title}</h4>
-                    <p>{c.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div id="geometry-simulation" className="project-section split-section">
-              <div className="split-copy">
-              <h3 style={{ fontSize: '1.6rem' }}>Geometry &amp; Simulation</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760 }}>
-                I defined the front and rear suspension hardpoints from first principles and kept them in a
-                single master sketch, the source of truth for suspension, steering, and chassis interfaces.
-                Kinematics were validated in Lotus Shark over multiple design cycles before geometry was
-                released to subsystem designers. The kinematic results and spring rates are on the{' '}
-                <Link to="/baja/control-arms" style={{ color: 'var(--accent-light)' }}>Control Arms</Link> page.
-              </p>
-              {specGroups.map(g => (
-                <div key={g.title} className="spec-group">
-                  <div className="spec-group-title">{g.title}</div>
+            <div id="at-a-glance" className="bento-panel glance-card">
+              <div className="split-section">
+                <div className="split-copy">
+                  <h3 style={{ fontSize: '1.6rem', marginBottom: 12 }}>2025–26 car at a glance</h3>
+                  <p style={{ ...bodyText, marginBottom: 28 }}>
+                    Longhorn Baja's first competition car, designed from scratch with no previous car to
+                    build from.
+                  </p>
                   <div className="spec-grid">
-                    {g.specs.map(([label, value]) => (
+                    {carSpecs.map(([value, label]) => (
                       <div key={label} className="spec-tile">
                         <div className="spec-tile-value">{value}</div>
                         <div className="spec-tile-label">{label}</div>
@@ -253,48 +160,26 @@ export default function LonghornBaja() {
                     ))}
                   </div>
                 </div>
-              ))}
+                <div className="split-copy" style={{ display: 'flex', justifyContent: 'center' }}>
+                  <img
+                    src={img('/images/Car render 25-26 clear background.png')}
+                    alt="Longhorn Baja 2025–26 car render"
+                    style={{ width: '100%', maxWidth: 500 }}
+                    loading="lazy"
+                  />
+                </div>
               </div>
-              <figure className="split-media">
-                <video
-                  src={img('/images/lotus-shark-animation.mp4')}
-                  poster={img('/images/posters/lotus-shark-animation.webp')}
-                  autoPlay={!reduceMotion}
-                  controls={!!reduceMotion}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label="Lotus Shark model of the suspension cycling through its travel"
-                />
-                <figcaption>Lotus Shark model of the suspension geometry, cycled through its travel.</figcaption>
-              </figure>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div id="system-integration" className="project-section split-section">
-              <div className="split-copy">
-              <h3 style={{ fontSize: '1.6rem' }}>Integration &amp; Targets</h3>
-              <ul style={{ color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 2, fontSize: 'var(--step-body)' }}>
-                <li>Led cross-team packaging and integration for all subsystems</li>
-                <li>Set braking, steering response, and per-corner unsprung mass targets, and translated them into subsystem design specs</li>
-                <li>Defined shared hardpoints and interface boundaries across chassis, drivetrain, steering, and hubs</li>
-                <li>Resolved conflicts between suspension travel, drivetrain routing, and chassis packaging as the design iterated</li>
-              </ul>
+              <div className="glance-results">
+                <StatRow stats={seasonResults} />
               </div>
-              <figure className="split-media">
-                <img src={img('/images/home/car-render-25-26.webp')} alt="Render of the full 25'–26' Longhorn Baja car" loading="lazy" />
-                <figcaption>The 25'–26' car, with every subsystem packaged around the shared hardpoints.</figcaption>
-              </figure>
             </div>
           </ScrollReveal>
 
           <ScrollReveal>
             <div id="parts" className="project-section" style={{ marginBottom: 24 }}>
               <h3 style={{ fontSize: '1.6rem' }}>Parts I Worked On</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760 }}>
-                Subsystem components I designed, analyzed, or developed for the 25'–26' car.
+              <p style={bodyText}>
+                Subsystem components I designed, analyzed, or developed for the 2025–26 car.
               </p>
             </div>
           </ScrollReveal>
@@ -306,14 +191,67 @@ export default function LonghornBaja() {
           </div>
 
           <ScrollReveal>
-            <div id="season-results" className="project-section" style={{ marginTop: 64 }}>
-              <h3 style={{ fontSize: '1.6rem' }}>Season Results</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760 }}>
+            <div id="design-philosophy" className="project-section" style={{ marginTop: 64 }}>
+              <h3 style={{ fontSize: '1.6rem' }}>Design Philosophy</h3>
+              <p style={bodyText}>
+                As a first-year team, the 2025–26 car was designed around four priorities, in order.
+              </p>
+              <div className="lessons-grid">
+                {philosophy.map((c, i) => (
+                  <div key={c.title} className="lesson-card">
+                    <h4 className="lesson-card-title">{c.title}</h4>
+                    <span className="lesson-card-tag">{`Priority ${i + 1}`}</span>
+                    <p>{c.text}</p>
+                  </div>
+                ))}
+              </div>
+              <h4 className="fea-group-title" style={{ marginTop: 32 }}>Constraints</h4>
+              <ul className="constraint-grid" style={{ listStyle: 'none', padding: 0 }}>
+                {constraints.map(c => (
+                  <li key={c.title}><strong>{c.title}</strong>{c.text}</li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <div id="system-integration" className="project-section">
+              <h3 style={{ fontSize: '1.6rem' }}>Full Car Integration</h3>
+              <p style={bodyText}>
+                Every subsystem on the car is packaged around one set of shared hardpoints, kept in
+                the{' '}<Link to="/baja/master-sketch" style={{ color: 'var(--accent-light)' }}>master sketch</Link>.
+                The suspension geometry, kinematics and Lotus Shark work are on the{' '}
+                <Link to="/baja/control-arms" style={{ color: 'var(--accent-light)' }}>Control Arms</Link> page.
+              </p>
+              <ul style={bulletList}>
+                <li>Integrated every subsystem's CAD into the full-car assembly, checked team files, led design reviews and made sure parts were designed for manufacturing</li>
+                <li>Defined shared hardpoints and interface boundaries across chassis, drivetrain, steering, and hubs</li>
+                <li>Resolved conflicts between suspension travel, drivetrain routing, and chassis packaging as the design iterated</li>
+              </ul>
+              <FullCarIntegration />
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <div id="leadership" className="project-section">
+              <h3 style={{ fontSize: '1.6rem' }}>Leadership &amp; Team Development</h3>
+              <ul style={bulletList}>
+                <li>Co-founded the team and, as Co-Captain, led it through its first full design cycle to its first competition</li>
+                <li>Worked with UT Austin administration to establish the new team and support its operations as a student organization</li>
+                <li>Led CAD trainings to bring new members up to speed on the team's design tools and workflow</li>
+                <li>Led the team's progress on the Design Review Briefing (DRB) submitted for competition</li>
+              </ul>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <div id="season-results" className="project-section">
+              <h3 style={{ fontSize: '1.6rem' }}>Season Story</h3>
+              <p style={bodyText}>
                 As a first-year team, the main goal at competition was to pass technical inspection, which
                 we did. The car also passed the dynamic brake check and finished 65th overall out of 83 teams.
               </p>
-              <StatRow stats={seasonResults} />
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760, marginTop: 20 }}>
+              <p style={{ ...bodyText, marginTop: 16 }}>
                 We then competed in the endurance race, where the driveshaft (a separate part from the
                 extended CV axles) fell out of the rear differential multiple times. We still completed 3
                 full laps.
@@ -353,15 +291,15 @@ export default function LonghornBaja() {
         <div className="container">
           <ScrollReveal>
             <div className="section-marker" style={{ marginBottom: 32 }}>
-              <div className="section-marker-inner">26'–27' Vehicle, Next Season</div>
+              <div className="section-marker-inner">2026–27 Vehicle, Next Season</div>
             </div>
           </ScrollReveal>
 
           <ScrollReveal>
             <div className="project-section">
               <h3>An Evolution of the First Car</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760 }}>
-                The 26'–27' car is an improvement on the 25'–26' car rather than a clean-sheet design. With
+              <p style={bodyText}>
+                The 2026–27 car is an improvement on the 2025–26 car rather than a clean-sheet design. With
                 money limited, the chassis stays the same and the effort goes into packaging, refinement, and
                 durability.
               </p>
@@ -392,10 +330,10 @@ export default function LonghornBaja() {
         <div className="container">
           <ScrollReveal>
             <Link to="/baja/gallery" className="gallery-banner">
-              <img src={img('/images/baja-gallery/DSC05988.webp')} alt="Longhorn Baja Racing team with the 25'–26' car" className="gallery-banner-img" loading="lazy" />
+              <img src={img('/images/baja-gallery/DSC05988.webp')} alt="Longhorn Baja Racing team with the 2025–26 car" className="gallery-banner-img" loading="lazy" />
               <div className="gallery-banner-content">
                 <h3 className="gallery-banner-title">Photos from the season</h3>
-                <span className="gallery-banner-link">Open the 25'–26' gallery <FiArrowRight aria-hidden="true" /></span>
+                <span className="gallery-banner-link">Open the 2025–26 gallery <FiArrowRight aria-hidden="true" /></span>
               </div>
             </Link>
           </ScrollReveal>
