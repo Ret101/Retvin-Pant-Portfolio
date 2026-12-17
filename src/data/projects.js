@@ -7,8 +7,7 @@ export const projectSequence = [
   { to: '/baja',                         title: 'Longhorn Baja Racing',                        tag: 'SAE Baja',              group: 'Longhorn Baja Racing', blurb: 'The Baja SAE team I co-founded: car 185, our first car, and Theseus, car 144, in progress.', image: img('/images/baja sae hero image.jpeg') },
   { to: '/baja/2026-27',                 title: 'Theseus, the 2026–27 Car',                    tag: 'SAE Baja · In progress', group: 'Longhorn Baja Racing', blurb: 'Car 144: front control arms, a machined 7075-T6 rear trailing arm and weld-cup ball joints, with the full-car CAD integration.', image: img('/images/baja-2627/turntable-card.webp') },
   { to: '/baja/2025-26',                 title: 'EJH-412, the 2025–26 Car',                    tag: 'SAE Baja',              group: 'Longhorn Baja Racing', result: 'Passed tech inspection · finished 65th of 83', blurb: 'Car 185, the team’s first car: specs, design philosophy, full-car CAD and the season story.', image: img('/images/baja/car-185-airborne.webp') },
-  { to: '/baja/control-arms',            title: 'Control Arms',                                tag: 'SAE Baja',              group: 'Longhorn Baja Racing', result: 'Built and installed on car 185', blurb: '4130 chromoly arms sized against cornering, bump, combined and braking load cases.', image: img('/images/Trailing Arm Images/trailing-arms-installed.jpeg') },
-  { to: '/baja/front-control-arms',      title: 'Front Control Arms',                          tag: 'SAE Baja',              group: 'Longhorn Baja Racing', blurb: 'EJH-412 front A-arms: FEA with the lower-arm gusset, printed weld-cup jigs and the final build.', image: img('/images/Front Control Arms.jpeg') },
+  { to: '/baja/front-control-arms',      title: 'Front Control Arms',                          tag: 'SAE Baja',              group: 'Longhorn Baja Racing', result: 'Built and installed on car 185', blurb: 'EJH-412 front A-arms: Lotus kinematics, load cases, FEA with the lower-arm gusset, printed weld-cup jigs and the build.', image: img('/images/Front Control Arms.jpeg') },
   { to: '/baja/rear-trailing-arm',       title: 'Rear Semi-Trailing Arm',                      tag: 'SAE Baja',              group: 'Longhorn Baja Racing', blurb: 'EJH-412 rear trailing arms: FEA and the v4 redesign, built from tube truss to coated arm.', image: img('/images/Trailing Arm Images/trailing-arms-installed.jpeg') },
   { to: '/baja/front-hubs',              title: 'Front Hub',                                   tag: 'SAE Baja',              group: 'Longhorn Baja Racing', blurb: 'Front hub redesigned solid after a missed fillet, then checked with static and fatigue FEA.', image: img('/images/front-hub/upright-hub-assembly.webp') },
   { to: '/baja/rear-hubs',               title: 'Rear Hub',                                    tag: 'SAE Baja',              group: 'Longhorn Baja Racing', blurb: 'Modified OEM hubs that ran the full competition, built as the fallback for a custom laminated-spline hub.', image: img('/images/Hub stackup image.jpeg') },
@@ -29,11 +28,12 @@ export const projectSequence = [
 ]
 
 // The three projects to read first, shown large on the home page
-export const startHere = ['/industry/daikin', '/baja/control-arms', '/industry/spring-steel-wheel']
+export const startHere = ['/industry/daikin', '/baja/front-control-arms', '/industry/spring-steel-wheel']
 
 // Strongest design work, surfaced as "Other Projects" cards
 export const featuredProjects = [
-  '/baja/control-arms',
+  '/baja/front-control-arms',
+  '/baja/rear-trailing-arm',
   '/baja/rear-hubs',
   '/baja/cv-axles',
   '/industry/daikin',

@@ -12,7 +12,7 @@ import img from '../../img'
 const body = { color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.7, maxWidth: 780 }
 const clip = (file, caption) => (
   <figure key={file}>
-    <LoopVideo src={img(`/images/baja-2627/motion/${file}.mp4`)} poster={img(`/images/baja-2627/motion/${file}-poster.webp`)} label={caption} />
+    <LoopVideo src={`/images/baja-2627/motion/${file}.mp4`} poster={`/images/baja-2627/motion/${file}-poster.webp`} label={caption} />
     <figcaption>{caption}</figcaption>
   </figure>
 )

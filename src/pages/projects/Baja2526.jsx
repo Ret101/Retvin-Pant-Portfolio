@@ -62,12 +62,7 @@ const subprojects25 = [
     description: 'Welded tube trailing arms, remade from the FEA with adjustability built in after the chassis came out slightly off from CAD.',
     to: '/baja/rear-trailing-arm',
   },
-  {
-    image: img('/images/Lotus Full Car Suspension Hardpoint Verification.png'),
-    title: 'Control Arms Overview',
-    description: 'The shared engineering behind both arms: Lotus Shark kinematics, tube selection, load cases, forces and the FEA summary.',
-    to: '/baja/control-arms',
-  },
+
   {
     image: img('/images/Hub stackup image.jpeg'),
     title: 'Rear Hub',
@@ -213,7 +208,7 @@ export default function Baja2526() {
                 Every subsystem on the car is packaged around one set of shared hardpoints, kept in
                 the{' '}<Link to="/baja/master-sketch" style={{ color: 'var(--accent-light)' }}>master sketch</Link>.
                 The suspension geometry, kinematics and Lotus Shark work are on the{' '}
-                <Link to="/baja/control-arms" style={{ color: 'var(--accent-light)' }}>Control Arms</Link> page.
+                <Link to="/baja/front-control-arms" style={{ color: 'var(--accent-light)' }}>Control Arms</Link> page.
               </p>
               <ul style={bulletList}>
                 <li>Integrated and managed the full-car CAD across every subsystem: checked team files, led design reviews and made sure parts were designed for manufacturing</li>
@@ -230,7 +225,7 @@ export default function Baja2526() {
               <div className="motion-grid">
                 {motionClips.map(c => (
                   <figure key={c.src} className={c.wide ? 'is-wide' : undefined}>
-                    <LoopVideo src={img(c.src)} poster={img(c.poster)} label={c.caption} />
+                    <LoopVideo src={c.src} poster={c.poster} label={c.caption} />
                     <figcaption>{c.caption}</figcaption>
                   </figure>
                 ))}

@@ -9,7 +9,7 @@ const parts = [
   {
     id: 'control-arms',
     label: 'Control Arms',
-    page: '/baja/control-arms',
+    page: '/baja/front-control-arms',
     steps: [
       { stage: 'Kinematics', src: '/images/Lotus Full Car Suspension Hardpoint Verification.png', text: 'Hardpoints checked in Lotus Shark before release', to: '#lotus-verification', zoom: 1.5, bg: '#000' },
       { stage: 'Material',   src: '/images/Bending stiffness vs area.png',                          text: 'Tube chosen on bending stiffness per area: 4130 chromoly', to: '#material-selection', fit: 'contain', bg: '#fff' },

@@ -60,7 +60,6 @@ const cars = [
     projects: [
       { to: '/baja/front-control-arms', title: 'Front Control Arms',  line: 'Double A-arms; a gusset from the FEA and printed weld-cup jigs', image: img('/images/Front Control Arms.jpeg') },
       { to: '/baja/rear-trailing-arm',  title: 'Rear Semi-Trailing Arm', line: 'Remade from the FEA, with adjustability built in', image: img('/images/Trailing Arm Images/trailing-arms-installed.jpeg') },
-      { to: '/baja/control-arms',  title: 'Control Arms Overview', line: 'Kinematics, tube selection, load cases and the FEA summary', image: img('/images/Lotus Full Car Suspension Hardpoint Verification.png') },
       { to: '/baja/front-hubs',    title: 'Front Hub',             line: 'Redesigned solid after a missed fillet; static and fatigue FEA', image: img('/images/front-hub/upright-hub-assembly.webp') },
       { to: '/baja/rear-hubs',     title: 'Rear Hub',              line: 'Modified OEM hubs that ran the full competition', image: img('/images/Hub stackup image.jpeg') },
       { to: '/baja/cv-axles',      title: 'Modified CV Axles',     line: 'Extended with press-fit sleeves to restore the rear track', image: img('/images/CV Axle Modification.jpeg') },

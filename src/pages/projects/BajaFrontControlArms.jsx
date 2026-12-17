@@ -1,17 +1,18 @@
-import { Link } from 'react-router-dom'
 import DetailPage from '../../components/DetailPage'
 import ScrollReveal from '../../components/ScrollReveal'
 import Gallery from '../../components/Gallery'
 import StickyTOC from '../../components/StickyTOC'
 import img from '../../img'
-import { feaGroups, FeaGroup, ResultsTable, LoadsInflatedCallout, buildGroups, BuildGroup, trussNote } from './controlArms2526'
+import { SharedIntro, SharedLoads, LessonsIntro, OverallLessonCards, sharedGallery, sharedToc, feaGroups, FeaGroup, ResultsTable, LoadsInflatedCallout, buildGroups, BuildGroup, trussNote } from './controlArms2526'
 
 // 2025–26 front control arms (EJH-412). Split out of the Control Arms page; the shared engineering
-// (kinematics, material choice, load cases, forces) stays on /baja/control-arms.
+// (kinematics, material choice, load cases, forces) is shared with the other arm's page.
 
 const toc = [
-  { id: 'overview',        label: 'Overview'        },
+  ...sharedToc,
   { id: 'cad',             label: 'CAD'             },
+  { id: 'load-cases',      label: 'Load Cases'      },
+  { id: 'forces-analysis', label: 'Forces Analysis' },
   { id: 'fea',             label: 'FEA Results'     },
   { id: 'manufacturing',   label: 'Manufacturing'   },
   { id: 'final-build',     label: 'Final Build'     },
@@ -20,6 +21,7 @@ const toc = [
 ]
 
 const gallery = [
+  ...sharedGallery,
   { src: img('/images/Front Control Arms.png'), alt: 'Front control arms CAD' },
   { src: img('/images/Front Control Arm Render.png'), alt: 'Front control arm render' },
   { src: img('/images/Front Control Arms.jpeg'), alt: 'Fabricated front lower control arm' },
@@ -39,17 +41,7 @@ export default function BajaFrontControlArms() {
         software={['SolidWorks CAD', 'Ansys Mechanical', 'Lotus Shark']}
         roles={['Mechanical Designer', 'Vehicle Dynamics Lead']}
       >
-        <ScrollReveal>
-          <div id="overview" className="project-section intro-tile">
-            <h3>Overview</h3>
-            <p>
-              Double A-arms in 1.25 in OD × 0.065 in wall 4130 chromoly, with geometry fixed by the master
-              sketch hardpoints I set. The kinematics, material choice, load cases and forces behind both the
-              front and rear arms are on the <Link to="/baja/control-arms">Control Arms overview</Link>; the
-              rear arm has its <Link to="/baja/rear-trailing-arm">own page</Link>.
-            </p>
-          </div>
-        </ScrollReveal>
+        <SharedIntro />
 
         <ScrollReveal>
           <div id="cad" className="project-section">
@@ -61,11 +53,13 @@ export default function BajaFrontControlArms() {
           </div>
         </ScrollReveal>
 
+        <SharedLoads />
+
         <ScrollReveal>
           <div id="fea" className="project-section">
             <h3>FEA Results</h3>
             <p>
-              Both arms were run through each <Link to="/baja/control-arms#load-cases">load case</Link> in
+              Both arms were run through each <a href="#load-cases">load case</a> in
               Ansys Mechanical (static structural, 4130 steel), checking stress in the weld heat-affected
               zone and in the base metal away from the welds. Each image pairs weld-zone stress on the left
               with base-metal stress or deformation on the right; use the arrows to step through the cases.
@@ -134,6 +128,7 @@ export default function BajaFrontControlArms() {
         <ScrollReveal>
           <div id="lessons-learned" className="project-section">
             <h3>Lessons Learned</h3>
+            <LessonsIntro />
             <div className="lessons-grid">
               <div className="lesson-card lesson-card-key">
                 <h4 className="lesson-card-title">Vertical Weld Cups &amp; Custom Misalignment Spacers</h4>
@@ -160,6 +155,7 @@ export default function BajaFrontControlArms() {
                   Reshaping the front lower control arm into a gull-wing profile would give it extra clearance.
                 </p>
               </div>
+              <OverallLessonCards />
             </div>
           </div>
         </ScrollReveal>

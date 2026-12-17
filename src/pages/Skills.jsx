@@ -99,7 +99,7 @@ const tools = [
 
 // Skills that link to a project page where they were actually used
 const skillProof = {
-  'Lotus Shark':                  '/baja/control-arms',
+  'Lotus Shark':                  '/baja/front-control-arms',
   'Suspension Kinematics':        '/baja/master-sketch',
   'Ansys FEA':                    '/baja/rear-hubs',
   'Weld Design & Analysis':       '/baja/cv-axles',
@@ -115,7 +115,7 @@ const skillProof = {
   'Material Handling Design':     '/industry/daikin',
   'Cost & ROI Analysis':          '/industry/daikin',
   'Project Scheduling (Gantt)':   '/industry/daikin',
-  'Material Selection':           '/baja/control-arms',
+  'Material Selection':           '/baja/front-control-arms',
   'Physical Testing':             '/industry/spring-steel-wheel',
   'Concept Sketching / Ideation': '/baja/rear-hubs',
 }
