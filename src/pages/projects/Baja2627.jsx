@@ -89,7 +89,7 @@ const panels = [
 
 // Car-level clips; each part's own clips are on its page
 const motion = [
-  ['turntable', 'Full car turntable render'],
+  ['car-bounce', 'Full car in bounce, iso view'],
   ['car-roll', 'Full car in roll with steering to the left, front view'],
 ]
 
@@ -221,7 +221,7 @@ export default function Baja2627() {
               <div className="motion-grid">
                 {motion.map(([file, caption]) => (
                   <figure key={file}>
-                    <LoopVideo src={`/images/baja-2627/motion/${file}.mp4`} poster={`/images/baja-2627/motion/${file}-poster.webp`} label={caption} style={file === 'turntable' ? { objectFit: 'cover', background: '#000' } : undefined} />
+                    <LoopVideo src={`/images/baja-2627/motion/${file}.mp4`} poster={`/images/baja-2627/motion/${file}-poster.webp`} label={caption} />
                     <figcaption>{caption}</figcaption>
                   </figure>
                 ))}
