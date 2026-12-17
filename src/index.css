@@ -2249,7 +2249,22 @@ img.zoomable:active { transform: scale(0.99); }
 }
 @media (max-width: 560px) { .cmp-pair { grid-template-columns: minmax(0, 1fr); } }
 
-.baja-landing .detail-head-media { aspect-ratio: 3 / 1 !important; }
-@media (max-width: 700px) { .baja-landing .detail-head-media { aspect-ratio: 16 / 10 !important; } }
+/* Baja landing hero: text and roles beside a tall, sharp photo (the original is a 1200 x 1800 portrait) */
+.baja-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; }
+.baja-hero .detail-head-copy { display: flex; flex-direction: column; justify-content: center; }
+.baja-hero .detail-title { font-size: clamp(2.5rem, 1rem + 4.4vw, 5.25rem); line-height: 1.2; }
+.baja-hero .detail-tag { max-width: 46ch; margin-bottom: 24px; }
+.baja-hero .detail-head-media { aspect-ratio: 4 / 5; max-height: 720px; }
+.baja-hero .detail-head-media img { object-position: 50% 38%; }
+.baja-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+.baja-roles div { background: var(--board-2); border-radius: var(--r-card); padding: 16px 18px; border-left: 3px solid var(--burnt); }
+.baja-roles dt { font-weight: 800; color: var(--ink); font-size: var(--step-body); margin-bottom: 4px; }
+.baja-roles dd { margin: 0; color: var(--ink-soft); font-size: var(--step-small); line-height: 1.45; }
+.baja-hero .text-link { align-self: flex-start; }
+@media (max-width: 860px) {
+  .baja-hero { grid-template-columns: minmax(0, 1fr); }
+  .baja-hero .detail-head-media { aspect-ratio: 4 / 3; order: -1; }
+}
+@media (max-width: 520px) { .baja-roles { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 900px) { .cmp-list { order: -1; } }

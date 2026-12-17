@@ -10,7 +10,7 @@ import { frames as FRAME_SETS, TOTAL_FRAMES } from '../data/baja2627Frames'
 // arrives, the nearest loaded one is drawn, so the canvas is never blank.
 // With reduced motion: one still of the finished car, with the same text panels.
 
-const frameUrl = (set, n) => img(`/images/baja-2627/seq/${set}/${String(n).padStart(3, '0')}.webp`)
+const frameUrl = (set, n) => img(`/images/baja-2627/seq/${set}/${String(n).padStart(3, '0')}.avif`)
 
 // Order frames so coarse coverage arrives first: every 8th, then every 4th, then every 2nd, then the rest
 function loadOrder(list) {
@@ -76,6 +76,7 @@ export default function ScrollSequence({ panels, still, stillAlt }) {
       if (!f || f === drawn) return
       const im = images.get(f)
       const cw = canvas.width, ch = canvas.height
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch)
       if (ch > cw) {
         // Portrait phone: cover-fit would crop the car away, so draw the render wide in the upper part

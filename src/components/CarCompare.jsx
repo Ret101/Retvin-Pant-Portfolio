@@ -65,9 +65,8 @@ export const subsystems = [
     changes: [
       ['Trailing arm', 'Welded tube arm', 'Machined 7075-T6 plate arm'],
       ['Shock mount', 'Welded steel tabs', 'Bolted 7075-T6 clevis, 224 g'],
-      ['Rear hub', 'Steel, 2.2 lb', '7075-T6 with wire-EDM spline insert, 1.6 lb'],
     ],
-    why: 'Less unsprung mass and no welds on the arm, made in-house; the clevis removes a stress hot spot; the old hub let the rotor run out of parallel with the pads.',
+    why: 'Less unsprung mass and no welds on the arm, made in-house; the clevis removes a stress hot spot.',
   },
 ]
 

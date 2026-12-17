@@ -99,7 +99,7 @@ export default function Baja2526() {
           </div>
         </div>
         <figure className="detail-head-media">
-          <img src={img('/images/home/hero-185.webp')} alt="Car 185 airborne off a dirt jump at competition" style={{ objectPosition: 'center 62%' }} fetchpriority="high" />
+          <img src={img('/images/baja/car-185-airborne.webp')} alt="Car 185 airborne off a dirt jump at competition" style={{ objectPosition: 'center 62%' }} fetchpriority="high" />
         </figure>
       </header>
 
@@ -193,7 +193,7 @@ export default function Baja2526() {
                 <Link to="/baja/control-arms" style={{ color: 'var(--accent-light)' }}>Control Arms</Link> page.
               </p>
               <ul style={bulletList}>
-                <li>Integrated every subsystem's CAD into the full-car assembly, checked team files, led design reviews and made sure parts were designed for manufacturing</li>
+                <li>Integrated and managed the full-car CAD across every subsystem: checked team files, led design reviews and made sure parts were designed for manufacturing</li>
                 <li>Defined shared hardpoints and interface boundaries across chassis, drivetrain, steering, and hubs</li>
                 <li>Resolved conflicts between suspension travel, drivetrain routing, and chassis packaging as the design iterated</li>
               </ul>
