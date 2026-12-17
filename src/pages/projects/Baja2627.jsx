@@ -19,9 +19,7 @@ const toc = [
   { id: 'parts',              label: 'Parts I Worked On'    },
   { id: 'design-philosophy',  label: 'Design Philosophy'    },
   { id: 'system-integration', label: 'Full Car Integration' },
-  { id: 'front-control-arm',  label: 'Front Control Arms'   },
-  { id: 'rear-arm',           label: 'Rear Trailing Arm'    },
-  { id: 'weld-cups',          label: 'Weld Cups'            },
+  { id: 'motion',             label: 'In Motion'            },
   { id: 'goals',              label: 'Season Goals'         },
 ]
 
@@ -68,7 +66,7 @@ const panels = [
           <div><dt>13 in</dt><dd>Wheel travel</dd></div>
           <div><dt>400 lb</dt><dd>Target vehicle weight</dd></div>
           <div><dt>SF 1.71</dt><dd>Rear trailing arm, minimum static, 14 realistic load cases (FEA)</dd></div>
-          <div><dt>224 g</dt><dd>Bolted 7075-T6 shock clevis</dd></div>
+          <div><dt>45°</dt><dd>Front upright rotation each way, on weld-cup spherical bearings</dd></div>
         </dl>
       </>
     ),
@@ -89,6 +87,12 @@ const panels = [
   },
 ]
 
+// Car-level clips; each part's own clips are on its page
+const motion = [
+  ['car-bounce', 'Full car in bounce, iso view'],
+  ['car-roll', 'Full car in roll, front view'],
+]
+
 const carSpecs = [
   ['13 in', 'Wheel travel'],
   ['400 lb', 'Target weight'],
@@ -99,9 +103,9 @@ const carSpecs = [
 ]
 
 const parts = [
-  { title: 'Front Control Arms', description: 'Double unequal-length A-arms: a 6061-T6 upper with a mid brace and a 4130 lower with gussets and an integrated shock mount.', to: '/baja/2026-27#front-control-arm', image: img('/images/baja-2627/story/front-arm-card.webp'), imageStyle: { objectFit: 'contain', background: '#fff' } },
-  { title: 'Rear Semi-Trailing Arm', description: 'A machined 7075-T6 plate arm. The first version passed 7 of 14 realistic load cases; the final arm reaches a minimum SF of 1.71.', to: '/baja/2026-27#rear-arm', image: img('/images/baja-2627/story/trailing-arm-card.webp'), imageStyle: { objectFit: 'contain', background: '#fff' } },
-  { title: 'Weld Cups', description: 'Spherical bearings press-fit into machined cups welded to each arm end, in place of bolt-on ball joints.', to: '/baja/2026-27#weld-cups', image: img('/images/baja-2627/story/weld-cup-exploded.webp'), imageStyle: { objectFit: 'contain', background: '#fff' } },
+  { title: 'Front Control Arms', description: 'Double unequal-length A-arms: a 6061-T6 upper with a mid brace and a 4130 lower with gussets and an integrated shock mount.', to: '/baja/2026-27/front-control-arms', comingSoon: true, image: img('/images/baja-2627/story/front-arm-card.webp'), imageStyle: { objectFit: 'contain', background: '#fff' } },
+  { title: 'Rear Semi-Trailing Arm', description: 'A machined 7075-T6 plate arm. The first version passed 7 of 14 realistic load cases; the final arm reaches a minimum SF of 1.71.', to: '/baja/2026-27/rear-trailing-arm', comingSoon: true, image: img('/images/baja-2627/story/trailing-arm-card.webp'), imageStyle: { objectFit: 'contain', background: '#fff' } },
+  { title: 'Weld Cups', description: 'Spherical bearings press-fit into machined cups welded to each arm end, in place of bolt-on ball joints.', to: '/baja/2026-27/weld-cups', comingSoon: true, image: img('/images/baja-2627/story/weld-cup-exploded.webp'), imageStyle: { objectFit: 'contain', background: '#fff' } },
 ]
 
 const philosophy = [
@@ -109,13 +113,6 @@ const philosophy = [
   { title: 'Performance', text: 'Use what testing shows to make improvements that pay off. Target: a 400 lb vehicle, about 200 lb lighter.' },
   { title: 'Manufacturability', text: 'Parts designed for the in-house manual mill, manual lathe and 3-axis CNC, with custom 3D-printed jigs. Target: as few multi-process parts as possible.' },
   { title: 'Serviceability', text: 'Simple, reliable parts that keep repair time down. Targets: outboard parts swapped in under 2 minutes, belts under 5, and 4 fastener sizes.' },
-]
-
-const steps = [
-  { n: '01', title: 'Issue', text: 'The first 7075-T6 arm passed only 7 of 14 realistic load cases. Its worst safety factor was 0.79, in a 3 ft landing, with the stress where the welded steel shock-tab saddle ends.' },
-  { n: '02', title: 'Analysis', text: 'Loads from the team’s in-house calculator fed Ansys static structural runs. I tested five lightweight variants (pockets and lightening holes), each through all 14 realistic cases.' },
-  { n: '03', title: 'Change', text: 'The welded steel tabs became a bolted 7075-T6 clevis (224 g), removing the hot spot on the arm’s top rail.' },
-  { n: '04', title: 'Result', text: 'The final arm with its bolted clevis has a minimum static safety factor of 1.71 across all 14 cases, above the 1.5 target, and passes the fatigue check. These are analysis results; strain gauges are planned to check them against measured loads.' },
 ]
 
 const goals = [
@@ -174,7 +171,7 @@ export default function Baja2627() {
           <ScrollReveal>
             <div id="parts" className="project-section" style={{ marginBottom: 24 }}>
               <h3 style={{ fontSize: '1.6rem' }}>Parts I Worked On</h3>
-              <p style={body}>Components I designed and analysed for the 2026–27 car.</p>
+              <p style={body}>Components I designed and analysed for the 2026–27 car. The car is still in development, so each write-up is a work in progress.</p>
             </div>
           </ScrollReveal>
           <div className="project-grid">
@@ -210,130 +207,30 @@ export default function Baja2627() {
                   </ul>
                 </div>
                 <figure className="split-media">
-                  <LoopVideo src={img('/images/baja-2627/motion/car-roll.mp4')} poster={img('/images/baja-2627/motion/car-roll-poster.webp')} label="Full car rolling, front view" className="motion-clip" />
-                  <figcaption>Full car in roll, front view (CAD).</figcaption>
+                  <img src={img('/images/baja-2627/compare/fullcar-iso-2627.webp')} alt="Full-car CAD assembly of Theseus" loading="lazy" style={{ background: '#fff' }} />
+                  <figcaption>The full-car assembly.</figcaption>
                 </figure>
               </div>
             </div>
           </ScrollReveal>
 
-          {/* ── Front control arms ── */}
+          {/* ── Motion ── */}
           <ScrollReveal>
-            <section id="front-control-arm" className="project-section">
-              <h3 style={{ fontSize: '1.6rem' }}>Front Control Arms</h3>
-              <div className="split-section" style={{ alignItems: 'start' }}>
-                <div className="split-copy">
-                  <ul className="arm-list">
-                    <li><strong>Layout</strong> double unequal-length A-arms, for camber gain in bump</li>
-                    <li><strong>Upper arm</strong> 6061-T6 with a mid brace</li>
-                    <li><strong>Lower arm</strong> 4130 with gussets at the ball-joint cup and an integrated shock mount</li>
-                    <li><strong>Shocks</strong> Fox dual-rate coilovers, with a modular mount for different motion ratios</li>
-                    <li><strong>Pivots</strong> Delrin bushings with stainless spacers, double-shear mounts throughout</li>
-                    <li><strong>Travel and steering</strong> 13 in of wheel travel, 45° of upright rotation each way, 7° static caster</li>
-                  </ul>
-                  <p className="fine-print">
-                    FEA method: Ansys static structural with both pivots fixed and the ball-joint and shock loads
-                    applied as remote forces. Pass criteria: static SF ≥ 2.0 using the reduced weld-zone yield, and
-                    fatigue n<sub>f</sub> ≥ 1.5.
-                  </p>
-                </div>
-                <div className="split-copy">
-                  <LoopVideo src={img('/images/baja-2627/motion/front-bump.mp4')} poster={img('/images/baja-2627/motion/front-bump-poster.webp')} label="Front suspension moving through bump, front view" className="motion-clip" />
-                  <p className="fine-print">Front suspension in bump (CAD).</p>
-                  <LoopVideo src={img('/images/baja-2627/motion/steering.mp4')} poster={img('/images/baja-2627/motion/steering-poster.webp')} label="Steering system turning lock to lock" className="motion-clip" />
-                  <p className="fine-print">Steering, lock to lock (CAD).</p>
-                </div>
-              </div>
-            </section>
-          </ScrollReveal>
-
-          {/* ── Rear trailing arm ── */}
-          <section id="rear-arm" className="project-section">
-            <ScrollReveal>
-              <h3 style={{ fontSize: '1.6rem' }}>Rear Semi-Trailing Arm: From 7 of 14 to SF 1.71</h3>
-              <p style={body}>
-                The rear is a semi-trailing arm with two lateral toe links. The arm takes braking, bump and
-                landing loads; the links set camber and toe. This year the arm is a 7075-T6 plate, machined
-                in-house with pockets and lightening holes, and the upright bolts straight to it. It pivots
-                on a spherical bearing in a weld cup at the chassis tab, and threaded rod ends on the links
-                adjust camber and toe on the car.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal>
-              <ol className="arm-steps">
-                {steps.map(s => (
-                  <li key={s.n}>
-                    <span className="plate">{s.n}</span>
-                    <h3>{s.title}</h3>
-                    <p>{s.text}</p>
-                  </li>
+            <section id="motion" className="project-section">
+              <h3 style={{ fontSize: '1.6rem' }}>Suspension in Motion</h3>
+              <div className="motion-grid">
+                {motion.map(([file, caption]) => (
+                  <figure key={file}>
+                    <LoopVideo src={img(`/images/baja-2627/motion/${file}.mp4`)} poster={img(`/images/baja-2627/motion/${file}-poster.webp`)} label={caption} />
+                    <figcaption>{caption}</figcaption>
+                  </figure>
                 ))}
-              </ol>
-            </ScrollReveal>
-
-            <ScrollReveal>
-              <div className="arm-figs">
-                <figure>
-                  <img src={img('/images/baja-2627/story/ta-old-tabs.webp')} alt="CAD of the first 7075-T6 arm with welded steel shock tabs" loading="lazy" />
-                  <figcaption>First design: welded steel shock tabs on the top rail.</figcaption>
-                </figure>
-                <figure>
-                  <img src={img('/images/baja-2627/story/ta-original-fea.webp')} alt="Ansys von Mises stress on the original arm, frontal strike case" loading="lazy" />
-                  <figcaption>Original arm, frontal strike case (R12).</figcaption>
-                </figure>
-                <figure className="is-wide">
-                  <img src={img('/images/baja-2627/story/ta-variants-sf.webp')} alt="Bar chart of worst-case static safety factor across the 14 realistic cases for each trailing arm variant" loading="lazy" />
-                  <figcaption>Worst-case static safety factor per variant over the 14 realistic cases, against the 1.5 target.</figcaption>
-                </figure>
-                <figure>
-                  <img src={img('/images/baja-2627/story/ta-clevis.webp')} alt="CAD of the bolted 7075-T6 shock clevis on the trailing arm" loading="lazy" />
-                  <figcaption>The fix: a bolted 7075-T6 clevis, 224 g.</figcaption>
-                </figure>
-                <figure>
-                  <img src={img('/images/baja-2627/story/ta-redesign-fea.webp')} alt="Ansys von Mises stress on the redesigned arm, braking plus 1 ft bump case" loading="lazy" />
-                  <figcaption>Redesign, braking plus a 1 ft bump (R08).</figcaption>
-                </figure>
-                <figure className="is-wide">
-                  <LoopVideo src={img('/images/baja-2627/motion/rear-bump-droop.mp4')} poster={img('/images/baja-2627/motion/rear-bump-droop-poster.webp')} label="Rear suspension moving through bump and droop" className="motion-clip" />
-                  <figcaption>Rear suspension through bump and droop (CAD).</figcaption>
-                </figure>
               </div>
-            </ScrollReveal>
-          </section>
-
-          {/* ── Weld cups ── */}
-          <ScrollReveal>
-            <section id="weld-cups" className="project-section">
-              <h3 style={{ fontSize: '1.6rem' }}>Weld Cups</h3>
-              <div className="split-section" style={{ alignItems: 'start' }}>
-                <div className="split-copy">
-                  <p style={body}>
-                    A machined cup welded into each control arm end holds an oversized spherical bearing (2.0 in
-                    race OD) in place of a bolt-on ball joint and its housing: more misalignment angle and load
-                    capacity than a rod end. The race is press-fit into the cup and locked by an internal snap
-                    ring against a machined ridge. Steel cups go on the 4130 lower arms and aluminium cups on the
-                    6061 upper arms, so each cup welds to its own arm. The bearing allows about 45° of rotation
-                    each way.
-                  </p>
-                  <dl className="seq-stats is-inline">
-                    <div><dt>7.9 / 2.9</dt><dd>Press-fit SF, steel / aluminium</dd></div>
-                    <div><dt>19.1 / 9.9</dt><dd>Snap-ring SF, steel / aluminium</dd></div>
-                    <div><dt>&gt; 38</dt><dd>Ring shear SF, both cups</dd></div>
-                  </dl>
-                  <p className="fine-print">Hand calculations (Shigley thick-wall cylinder, ISO M7/N7 bore tolerances), designed to SF ≥ 2.</p>
-                </div>
-                <div className="split-copy arm-figs" style={{ gridTemplateColumns: '1fr' }}>
-                  <figure>
-                    <img src={img('/images/baja-2627/story/weld-cup-exploded.webp')} alt="Exploded CAD of the weld cup: cup, spherical bearing, spacers and snap ring" loading="lazy" />
-                    <figcaption>Cup, spherical bearing, misalignment spacers and snap ring.</figcaption>
-                  </figure>
-                  <figure>
-                    <img src={img('/images/baja-2627/story/weld-cup-section.webp')} alt="Cross-section of the weld cup at zero steer, showing the race, ball, spacers and snap ring" loading="lazy" />
-                    <figcaption>Section at zero steer: only the ring and race touch the cup.</figcaption>
-                  </figure>
-                </div>
-              </div>
+              <p className="fine-print" style={{ marginTop: 14 }}>
+                Front suspension, steering and rear suspension clips are on the{' '}
+                <Link to="/baja/2026-27/front-control-arms#motion">front control arm</Link> and{' '}
+                <Link to="/baja/2026-27/rear-trailing-arm#motion">rear trailing arm</Link> pages.
+              </p>
             </section>
           </ScrollReveal>
 

@@ -18,8 +18,13 @@ const Daikin = lazy(load.Daikin = () => import('./pages/projects/Daikin'))
 const CandySorter = lazy(load.CandySorter = () => import('./pages/projects/CandySorter'))
 const LonghornBaja = lazy(load.LonghornBaja = () => import('./pages/projects/LonghornBaja'))
 const Baja2526 = lazy(load.Baja2526 = () => import('./pages/projects/Baja2526'))
+const FrontControlArms2627 = lazy(load.FrontControlArms2627 = () => import('./pages/projects/Baja2627Parts').then(m => ({ default: m.FrontControlArms2627 })))
+const RearTrailingArm2627 = lazy(load.RearTrailingArm2627 = () => import('./pages/projects/Baja2627Parts').then(m => ({ default: m.RearTrailingArm2627 })))
+const WeldCups2627 = lazy(load.WeldCups2627 = () => import('./pages/projects/Baja2627Parts').then(m => ({ default: m.WeldCups2627 })))
 const Baja2627 = lazy(load.Baja2627 = () => import('./pages/projects/Baja2627'))
 const BajaMasterSketch = lazy(load.BajaMasterSketch = () => import('./pages/projects/BajaMasterSketch'))
+const BajaFrontControlArms = lazy(load.BajaFrontControlArms = () => import('./pages/projects/BajaFrontControlArms'))
+const BajaRearTrailingArm = lazy(load.BajaRearTrailingArm = () => import('./pages/projects/BajaRearTrailingArm'))
 const BajaControlArms = lazy(load.BajaControlArms = () => import('./pages/projects/BajaControlArms'))
 const BajaRearHubs = lazy(load.BajaRearHubs = () => import('./pages/projects/BajaRearHubs'))
 const BajaFrontHubs = lazy(load.BajaFrontHubs = () => import('./pages/projects/BajaFrontHubs'))
@@ -98,8 +103,13 @@ function AnimatedRoutes() {
         <Route path="/baja"                        element={<PT><LonghornBaja /></PT>} />
         <Route path="/baja/2025-26"                element={<PT><Baja2526 /></PT>} />
         <Route path="/baja/2026-27"                element={<PT><Baja2627 /></PT>} />
+        <Route path="/baja/2026-27/front-control-arms" element={<PT><FrontControlArms2627 /></PT>} />
+        <Route path="/baja/2026-27/rear-trailing-arm"  element={<PT><RearTrailingArm2627 /></PT>} />
+        <Route path="/baja/2026-27/weld-cups"          element={<PT><WeldCups2627 /></PT>} />
         <Route path="/baja/master-sketch"          element={<PT><BajaMasterSketch /></PT>} />
         <Route path="/baja/control-arms"           element={<PT><BajaControlArms /></PT>} />
+        <Route path="/baja/front-control-arms"     element={<PT><BajaFrontControlArms /></PT>} />
+        <Route path="/baja/rear-trailing-arm"      element={<PT><BajaRearTrailingArm /></PT>} />
         <Route path="/baja/rear-hubs"              element={<PT><BajaRearHubs /></PT>} />
         <Route path="/baja/front-hubs"             element={<PT><BajaFrontHubs /></PT>} />
         <Route path="/baja/gallery"                element={<PT><BajaGallery /></PT>} />

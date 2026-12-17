@@ -7,7 +7,7 @@ export const slides = [
   { src: '/images/home/bg-wheel.webp', label: 'NASA spring steel wheel prototype', to: '/industry/spring-steel-wheel' },
   { src: '/images/home/bg-rear-hub.webp', label: 'Laminated rear hub, machined', to: '/baja/rear-hubs' },
   { src: '/images/home/bg-candy-sorter.webp', label: 'Automated candy sorter, SPARX', to: '/industry/candy-sorter' },
-  { src: '/images/home/bg-trailing-arms.webp', position: 'center 65%', label: 'Baja rear trailing arms', to: '/baja/control-arms' },
+  { src: '/images/home/bg-trailing-arms.webp', position: 'center 65%', label: 'Baja rear trailing arms', to: '/baja/rear-trailing-arm' },
   { src: '/images/home/bg-brownout.webp', label: 'Brownout, FRC 2024', to: '/team/frc-robots/brownout' },
   { src: '/images/home/bg-battlebot.webp', label: 'Beetleweight battlebot, 3-2-0', to: '/personal/beetleweight' },
   { src: '/images/home/bg-skateboard.webp', label: 'Electric skateboard, 12 mph', to: '/personal/electric-skateboard' },

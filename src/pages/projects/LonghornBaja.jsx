@@ -35,9 +35,9 @@ const cars = [
     ],
     cta: 'Open the 2026–27 car',
     projects: [
-      { to: '/baja/2026-27#front-control-arm', title: 'Front Control Arms',       line: '6061-T6 upper and 4130 lower arms, double unequal-length A-arms', image: img('/images/baja-2627/story/front-arm-card.webp') },
-      { to: '/baja/2026-27#rear-arm',          title: 'Rear Semi-Trailing Arm',   line: 'From 7 of 14 load cases passed to a minimum SF of 1.71', image: img('/images/baja-2627/story/trailing-arm-card.webp') },
-      { to: '/baja/2026-27#weld-cups',         title: 'Weld Cups',                line: 'Spherical bearings in welded cups, in place of bolt-on ball joints', image: img('/images/baja-2627/story/weld-cup-iso.webp') },
+      { to: '/baja/2026-27/front-control-arms', title: 'Front Control Arms',       line: '6061-T6 upper and 4130 lower arms, double unequal-length A-arms', image: img('/images/baja-2627/story/front-arm-card.webp') },
+      { to: '/baja/2026-27/rear-trailing-arm',  title: 'Rear Semi-Trailing Arm',   line: 'From 7 of 14 load cases passed to a minimum SF of 1.71', image: img('/images/baja-2627/story/trailing-arm-card.webp') },
+      { to: '/baja/2026-27/weld-cups',         title: 'Weld Cups',                line: 'Spherical bearings in welded cups, in place of bolt-on ball joints', image: img('/images/baja-2627/story/weld-cup-iso.webp') },
     ],
   },
   {
@@ -58,7 +58,9 @@ const cars = [
     ],
     cta: 'Open the 2025–26 car',
     projects: [
-      { to: '/baja/control-arms',  title: 'Control Arms',          line: '4130 arms sized against bump, cornering and braking loads', image: img('/images/Trailing Arm Images/trailing-arms-installed.jpeg') },
+      { to: '/baja/front-control-arms', title: 'Front Control Arms',  line: 'Double A-arms; a gusset from the FEA and printed weld-cup jigs', image: img('/images/Front Control Arms.jpeg') },
+      { to: '/baja/rear-trailing-arm',  title: 'Rear Semi-Trailing Arm', line: 'Remade from the FEA, with adjustability built in', image: img('/images/Trailing Arm Images/trailing-arms-installed.jpeg') },
+      { to: '/baja/control-arms',  title: 'Control Arms Overview', line: 'Kinematics, tube selection, load cases and the FEA summary', image: img('/images/Lotus Full Car Suspension Hardpoint Verification.png') },
       { to: '/baja/front-hubs',    title: 'Front Hub',             line: 'Redesigned solid after a missed fillet; static and fatigue FEA', image: img('/images/front-hub/upright-hub-assembly.webp') },
       { to: '/baja/rear-hubs',     title: 'Rear Hub',              line: 'Modified OEM hubs that ran the full competition', image: img('/images/Hub stackup image.jpeg') },
       { to: '/baja/cv-axles',      title: 'Modified CV Axles',     line: 'Extended with press-fit sleeves to restore the rear track', image: img('/images/CV Axle Modification.jpeg') },

@@ -13,9 +13,9 @@ const parts = [
     steps: [
       { stage: 'Kinematics', src: '/images/Lotus Full Car Suspension Hardpoint Verification.png', text: 'Hardpoints checked in Lotus Shark before release', to: '#lotus-verification', zoom: 1.5, bg: '#000' },
       { stage: 'Material',   src: '/images/Bending stiffness vs area.png',                          text: 'Tube chosen on bending stiffness per area: 4130 chromoly', to: '#material-selection', fit: 'contain', bg: '#fff' },
-      { stage: 'CAD',        src: '/images/Front Control Arm Render.png',                           text: 'Arms modelled on the master sketch geometry', to: '#cad', fit: 'contain' },
+      { stage: 'CAD',        src: '/images/Front Control Arm Render.png',                           text: 'Arms modelled on the master sketch geometry', to: '/baja/front-control-arms#cad', fit: 'contain' },
       { stage: 'FEA',        src: '/images/control-arm-fea/3-case2.webp',                           text: 'Added a gusset to the lower arm and redesigned the trailing arm', to: '#fea', pos: '84% 50%', bg: '#fff' },
-      { stage: 'On the car', src: '/images/Trailing Arm Images/trailing-arms-installed.jpeg',       text: 'Welded in printed jigs and raced on car 185', to: '#final-build' },
+      { stage: 'On the car', src: '/images/Trailing Arm Images/trailing-arms-installed.jpeg',       text: 'Welded in printed jigs and raced on car 185', to: '/baja/rear-trailing-arm#final-build' },
     ],
   },
   {
@@ -63,7 +63,7 @@ export default function HowIDesign() {
       <ol id="how-steps" className="how-steps" role="tabpanel" key={part.id}>
         {part.steps.map((s, i) => (
           <li key={s.stage} style={{ '--i': i }}>
-            <Link to={part.page + s.to} className="how-step">
+            <Link to={s.to.startsWith('/') ? s.to : part.page + s.to} className="how-step">
               <span className={`how-step-media${s.figure ? ' is-figure' : ''}`} style={s.bg ? { background: s.bg } : undefined}>
                 {s.figure
                   ? <span className="plate how-step-figure">{s.figure}</span>
