@@ -87,9 +87,9 @@ const panels = [
   },
 ]
 
-// Car-level clips; each part's own clips are on its page
+// Two clips here; each part's full set is on its page
 const motion = [
-  ['car-bounce', 'Full car in bounce, iso view'],
+  ['rear-bump-droop', 'Rear suspension through bump and droop, iso view'],
   ['car-roll', 'Full car in roll with steering to the left, front view'],
 ]
 
@@ -227,7 +227,7 @@ export default function Baja2627() {
                 ))}
               </div>
               <p className="fine-print" style={{ marginTop: 14 }}>
-                Front suspension, steering and rear suspension clips are on the{' '}
+                More front suspension, steering and rear suspension clips are on the{' '}
                 <Link to="/baja/2026-27/front-control-arms#motion">front control arm</Link> and{' '}
                 <Link to="/baja/2026-27/rear-trailing-arm#motion">rear trailing arm</Link> pages.
               </p>
