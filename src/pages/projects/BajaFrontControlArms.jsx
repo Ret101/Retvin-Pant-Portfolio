@@ -41,7 +41,7 @@ export default function BajaFrontControlArms() {
         software={['SolidWorks CAD', 'Ansys Mechanical', 'Lotus Shark']}
         roles={['Mechanical Designer', 'Vehicle Dynamics Lead']}
       >
-        <SharedIntro />
+        <SharedIntro side="front" />
 
         <ScrollReveal>
           <div id="cad" className="project-section">

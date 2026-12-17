@@ -146,9 +146,9 @@ export const trussNote = 'During manufacturing, the internal trussing on both de
 // Kinematics clips: Lotus Shark, then the CAD suspension through its travel
 const motionClips = [
   { file: 'lotus', src: '/images/home/lotus-shark-roll.mp4', poster: '/images/posters/lotus-shark-animation.webp', caption: 'Lotus Shark model of the suspension, cycling through its travel', wide: true },
-  { file: 'front', src: '/images/full-car/front-bump-droop.mp4', poster: '/images/full-car/front-bump-droop-poster.webp', caption: 'Front suspension through bump and droop' },
-  { file: 'rear',  src: '/images/full-car/rear-bump-droop.mp4',  poster: '/images/full-car/rear-bump-droop-poster.webp',  caption: 'Rear suspension through bump and droop' },
-  { file: 'roll',  src: '/images/full-car/rear-roll.mp4',        poster: '/images/full-car/rear-roll-poster.webp',        caption: 'Rear suspension in roll' },
+  { file: 'front', side: 'front', src: '/images/full-car/front-bump-droop.mp4', poster: '/images/full-car/front-bump-droop-poster.webp', caption: 'Front suspension through bump and droop' },
+  { file: 'rear',  side: 'rear', src: '/images/full-car/rear-bump-droop.mp4',  poster: '/images/full-car/rear-bump-droop-poster.webp',  caption: 'Rear suspension through bump and droop' },
+  { file: 'roll',  side: 'rear', src: '/images/full-car/rear-roll.mp4',        poster: '/images/full-car/rear-roll-poster.webp',        caption: 'Rear suspension in roll' },
   { file: 'side',  src: '/images/full-car/side-bump-droop.mp4',  poster: '/images/full-car/side-bump-droop-poster.webp',  caption: 'Side view, bump and droop' },
 ]
 
@@ -186,7 +186,8 @@ const loadCases = [
 ]
 
 // The shared engineering behind both arms, shown at the top of each arm's page
-export function SharedIntro() {
+// side: 'front' or 'rear' keeps the motion clips to that end of the car (Lotus and side view show on both)
+export function SharedIntro({ side }) {
   return (
     <>
       <ScrollReveal>
@@ -291,7 +292,7 @@ export function SharedIntro() {
             and droop to check the arms, shocks and links clear each other across the full range.
           </p>
           <div className="motion-grid">
-            {motionClips.map(c => (
+            {motionClips.filter(c => !c.side || c.side === side).map(c => (
               <figure key={c.file} className={c.wide ? 'is-wide' : undefined}>
                 <LoopVideo src={c.src} poster={c.poster} label={c.caption} />
                 <figcaption>{c.caption}</figcaption>

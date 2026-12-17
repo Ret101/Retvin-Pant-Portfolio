@@ -41,7 +41,7 @@ export default function BajaRearTrailingArm() {
         software={['SolidWorks CAD', 'Ansys Mechanical', 'Lotus Shark']}
         roles={['Mechanical Designer', 'Vehicle Dynamics Lead']}
       >
-        <SharedIntro />
+        <SharedIntro side="rear" />
 
         <ScrollReveal>
           <div id="cad" className="project-section">
