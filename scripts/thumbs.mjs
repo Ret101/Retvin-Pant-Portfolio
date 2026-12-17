@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import sharp from 'sharp'
 
 // Files whose image paths are shown as thumbnails
-const sources = ['src/data/projects.js', 'src/data/listings.js', 'src/pages/Home.jsx', 'src/pages/projects/LonghornBaja.jsx']
+const sources = ['src/data/projects.js', 'src/data/listings.js', 'src/pages/Home.jsx', 'src/pages/projects/LonghornBaja.jsx', 'src/pages/projects/Baja2526.jsx']
 
 // Must match thumbSlug() in src/img.js
 const thumbSlug = path =>

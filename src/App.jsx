@@ -17,6 +17,8 @@ const SpringSteelWheel = lazy(load.SpringSteelWheel = () => import('./pages/proj
 const Daikin = lazy(load.Daikin = () => import('./pages/projects/Daikin'))
 const CandySorter = lazy(load.CandySorter = () => import('./pages/projects/CandySorter'))
 const LonghornBaja = lazy(load.LonghornBaja = () => import('./pages/projects/LonghornBaja'))
+const Baja2526 = lazy(load.Baja2526 = () => import('./pages/projects/Baja2526'))
+const Baja2627 = lazy(load.Baja2627 = () => import('./pages/projects/Baja2627'))
 const BajaMasterSketch = lazy(load.BajaMasterSketch = () => import('./pages/projects/BajaMasterSketch'))
 const BajaControlArms = lazy(load.BajaControlArms = () => import('./pages/projects/BajaControlArms'))
 const BajaRearHubs = lazy(load.BajaRearHubs = () => import('./pages/projects/BajaRearHubs'))
@@ -94,6 +96,8 @@ function AnimatedRoutes() {
         <Route path="/industry/candy-sorter"      element={<PT><CandySorter /></PT>} />
         <Route path="/industry/daikin"            element={<PT><Daikin /></PT>} />
         <Route path="/baja"                        element={<PT><LonghornBaja /></PT>} />
+        <Route path="/baja/2025-26"                element={<PT><Baja2526 /></PT>} />
+        <Route path="/baja/2026-27"                element={<PT><Baja2627 /></PT>} />
         <Route path="/baja/master-sketch"          element={<PT><BajaMasterSketch /></PT>} />
         <Route path="/baja/control-arms"           element={<PT><BajaControlArms /></PT>} />
         <Route path="/baja/rear-hubs"              element={<PT><BajaRearHubs /></PT>} />

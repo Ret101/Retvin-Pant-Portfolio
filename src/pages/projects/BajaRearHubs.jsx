@@ -26,8 +26,8 @@ export default function BajaRearHubs() {
     <>
       <StickyTOC sections={toc} />
       <DetailPage
-      backTo="/baja"
-      backLabel="Longhorn Baja"
+      backTo="/baja/2025-26"
+      backLabel="2025–26 car"
       tag="SAE Baja · Hub Design & Manufacturing"
       title="Rear Hub"
       heroImage={img('/images/Hub stackup image.jpeg')}

@@ -52,8 +52,8 @@ export default function BajaFrontHubs() {
     <>
       <StickyTOC sections={toc} />
       <DetailPage
-      backTo="/baja"
-      backLabel="Longhorn Baja"
+      backTo="/baja/2025-26"
+      backLabel="2025–26 car"
       tag="SAE Baja · Suspension Design"
       title="Front Hubs"
       heroImage={img('/images/front-hub/upright-hub-assembly.webp')}

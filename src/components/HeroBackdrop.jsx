@@ -3,7 +3,7 @@ import { useReducedMotion } from 'framer-motion'
 import img from '../img'
 
 export const slides = [
-  { src: '/images/home/hero-185.webp', position: 'center 58%', label: 'Longhorn Baja Racing, car 185', to: '/baja' },
+  { src: '/images/home/hero-185.webp', position: 'center 58%', label: 'Longhorn Baja Racing, car 185', to: '/baja/2025-26' },
   { src: '/images/home/bg-wheel.webp', label: 'NASA spring steel wheel prototype', to: '/industry/spring-steel-wheel' },
   { src: '/images/home/bg-rear-hub.webp', label: 'Laminated rear hub, machined', to: '/baja/rear-hubs' },
   { src: '/images/home/bg-candy-sorter.webp', label: 'Automated candy sorter, SPARX', to: '/industry/candy-sorter' },

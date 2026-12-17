@@ -28,7 +28,7 @@ function useStrip() {
   const [harvested, setHarvested] = useState(null)
 
   const fixed =
-    path === '/baja' || path === '/baja/gallery' ? bajaStrip :
+    path === '/baja' || path === '/baja/gallery' || path === '/baja/2025-26' ? bajaStrip :
     listingStrips[path] ? listingStrips[path] :
     path === '/' || path === '/skills' ? allProjects : null
 

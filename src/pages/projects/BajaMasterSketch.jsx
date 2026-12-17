@@ -37,8 +37,8 @@ export default function BajaMasterSketch() {
     <>
       <StickyTOC sections={toc} />
       <DetailPage
-        backTo="/baja"
-        backLabel="Longhorn Baja"
+        backTo="/baja/2025-26"
+        backLabel="2025–26 car"
         tag="SAE Baja · Suspension Design"
         title="Master Sketch"
         heroImage={img('/images/car mastersketch v3.png')}

@@ -160,8 +160,8 @@ export default function BajaControlArms() {
     <>
       <StickyTOC sections={toc} />
       <DetailPage
-      backTo="/baja"
-      backLabel="Longhorn Baja"
+      backTo="/baja/2025-26"
+      backLabel="2025–26 car"
       tag="SAE Baja · Suspension Design"
       title="Control Arms"
       heroImage={img('/images/Trailing Arm Images/trailing-arms-installed.jpeg')}

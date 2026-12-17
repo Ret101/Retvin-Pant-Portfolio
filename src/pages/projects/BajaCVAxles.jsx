@@ -101,8 +101,8 @@ export default function BajaCVAxles() {
     <>
       <StickyTOC sections={toc} />
       <DetailPage
-        backTo="/baja"
-        backLabel="Longhorn Baja"
+        backTo="/baja/2025-26"
+        backLabel="2025–26 car"
         tag="SAE Baja · Drivetrain"
         title="Modified CV Axles"
         heroImage={img('/images/CV Axle Modification.jpeg')}

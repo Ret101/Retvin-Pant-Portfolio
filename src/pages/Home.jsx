@@ -291,10 +291,14 @@ export default function Home() {
               In 2025 I co-founded UT Austin's Baja SAE team. As Co-Captain and Vehicle Dynamics Lead I
               set the vehicle architecture: the suspension hardpoints, the kinematic targets, and how
               every subsystem packages around them. Car 185 was the team's first car, designed with
-              no earlier car to start from. It passed technical inspection and finished 65th of 83.
+              no earlier car to start from. It passed technical inspection and finished 65th of 83. The
+              second car, Theseus (car 144), is in progress for 2026–27.
             </p>
             <div className="baja-actions">
               <Link to="/baja" className="btn btn-ink">Read the Baja story</Link>
+              <Link to="/baja/2026-27" className="text-link text-link-ink">
+                The 2026–27 car <FiArrowUpRight aria-hidden="true" />
+              </Link>
               <Link to="/baja/gallery" className="text-link text-link-ink">
                 Season photos <FiArrowUpRight aria-hidden="true" />
               </Link>
