@@ -5,7 +5,7 @@ import { thumb } from '../img'
 
 // One car on the Baja landing page: a link to the car's page, plus a "Projects" list that opens in place.
 // The toggle is its own button outside the link, so it works by keyboard and never follows the link.
-export default function BajaCarCard({ to, image, imageAlt, imageStyle, number, name, season, status, statusLive, facts, cta, projects }) {
+export default function BajaCarCard({ to, image, imageAlt, imageStyle, number, name, subtitle, season, status, statusLive, facts, cta, projects }) {
   const [open, setOpen] = useState(false)
   const listId = useId()
 
@@ -22,6 +22,7 @@ export default function BajaCarCard({ to, image, imageAlt, imageStyle, number, n
             <span className={`car-card-status${statusLive ? ' is-live' : ''}`}>{status}</span>
           </div>
           <h3 className="car-card-title">{name}</h3>
+          {subtitle && <p className="car-card-subtitle">{subtitle}</p>}
           <ul className="car-card-facts">
             {facts.map(f => <li key={f}>{f}</li>)}
           </ul>

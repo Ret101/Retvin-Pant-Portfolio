@@ -2125,7 +2125,8 @@ img.zoomable:active { transform: scale(0.99); }
 .car-card-season { font-size: var(--step-small); font-weight: 700; color: var(--ink-soft); letter-spacing: 0.02em; }
 .car-card-status { font-size: 0.8125rem; font-weight: 800; padding: 4px 10px; background: var(--board-4); color: var(--ink); }
 .car-card-status.is-live { background: var(--orange); color: var(--ink-on-plate); }
-.car-card-title { font-size: var(--step-head); letter-spacing: -0.045em; line-height: 1.05; margin: 8px 0 14px; }
+.car-card-title { font-size: var(--step-head); letter-spacing: -0.045em; line-height: 1.05; margin: 8px 0 4px; }
+.car-card-subtitle { color: var(--ink-soft); font-weight: 600; margin: 0 0 16px; }
 .car-card-facts { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
 .car-card-facts li { position: relative; padding-left: 20px; color: var(--ink-soft); line-height: 1.45; }
 .car-card-facts li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 8px; height: 8px; background: var(--burnt); }

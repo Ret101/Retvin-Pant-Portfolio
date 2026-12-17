@@ -65,9 +65,9 @@ const panels = [
         <h2>Key numbers</h2>
         <dl className="seq-stats">
           <div><dt>400 lb</dt><dd>Target vehicle weight</dd></div>
-          <div><dt>SF ≥ 1.7</dt><dd>Rear trailing arm, minimum static, 14 realistic load cases (FEA)</dd></div>
+          <div><dt>13 in</dt><dd>Wheel travel</dd></div>
+          <div><dt>SF 1.71</dt><dd>Rear trailing arm, minimum static, 14 realistic load cases (FEA)</dd></div>
           <div><dt>1.6 lb</dt><dd>Rear hub, down from 2.2 lb (CAD)</dd></div>
-          <div><dt>224 g</dt><dd>Bolted 7075-T6 shock clevis</dd></div>
         </dl>
       </>
     ),
@@ -93,7 +93,7 @@ const steps = [
   { n: '01', title: 'Issue', text: 'The first 7075-T6 arm passed only 7 of 14 realistic load cases. Its worst safety factor was 0.79, in a 3 ft landing, with the stress where the welded steel shock-tab saddle ends.' },
   { n: '02', title: 'Analysis', text: 'Loads from our in-house calculator fed Ansys static structural runs. I tested five lightweight variants (pockets and lightening holes), each through all 14 realistic cases.' },
   { n: '03', title: 'Change', text: 'The welded steel tabs became a bolted 7075-T6 clevis (224 g), removing the hot spot on the arm’s top rail.' },
-  { n: '04', title: 'Result', text: 'The final arm with its bolted clevis has a minimum static safety factor of at least 1.7 across all 14 cases, above the 1.5 target, and passes the fatigue check. These are analysis results; strain gauges are planned to check them against measured loads.' },
+  { n: '04', title: 'Result', text: 'The final arm with its bolted clevis has a minimum static safety factor of 1.71 across all 14 cases, above the 1.5 target, and passes the fatigue check. These are analysis results; strain gauges are planned to check them against measured loads.' },
 ]
 
 const goals = [
@@ -136,7 +136,7 @@ export default function Baja2627() {
         {/* ── Rear trailing arm ── */}
         <section id="rear-arm" className="project-section">
           <ScrollReveal>
-            <h2 className="section-title">Rear Trailing Arm: From 7 of 14 to SF ≥ 1.7</h2>
+            <h2 className="section-title">Rear Trailing Arm: From 7 of 14 to SF 1.71</h2>
             <p style={body}>
               The rear is a semi-trailing arm with two lateral toe links. The arm takes braking, bump and
               landing loads; the links set camber and toe. This year the arm is a 7075-T6 plate, machined
@@ -195,6 +195,7 @@ export default function Baja2627() {
                   <li><strong>Arms</strong> 6061-T6 upper with a mid brace; 4130 lower with gussets at the ball-joint cup and an integrated shock mount</li>
                   <li><strong>Shocks</strong> Fox dual-rate coilovers, with a modular mount for different motion ratios</li>
                   <li><strong>Pivots</strong> Delrin bushings with stainless spacers, double-shear mounts throughout</li>
+                  <li><strong>Travel</strong> 13 in of wheel travel</li>
                   <li><strong>Steering</strong> 45° of upright rotation each way, 7° static caster</li>
                 </ul>
                 <h3 className="sub-title">Weld cups</h3>

@@ -53,7 +53,7 @@ export const subsystems = [
     ],
     changes: [
       ['Ball joints', 'Bolt-on ball joints', 'Spherical bearings in welded cups'],
-      ['Arms', '', '6061-T6 upper, 4130 lower'],
+      ['Arms', 'All-steel 4130 tube arms', '6061-T6 upper, 4130 lower'],
     ],
     why: 'Spherical bearings give more articulation and load capacity than bolt-on ball joints.',
   },

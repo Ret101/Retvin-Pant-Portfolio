@@ -22,11 +22,12 @@ const cars = [
     imageAlt: 'Render of Theseus, the 2026–27 car, on a turntable',
     number: 144,
     name: 'Theseus',
+    subtitle: 'The team’s second car',
     season: '2026–27',
     status: 'In progress',
     statusLive: true,
     facts: [
-      'Second car, built on the same chassis with a lower engine mount',
+      'Same chassis as car 185, with a lower, adjustable engine mount',
       'New powertrain: transverse engine and Dana H12 gearbox, no chain',
       'Machined 7075-T6 rear trailing arms and spherical-bearing ball joints',
       'Target weight: 400 lb',
@@ -34,7 +35,7 @@ const cars = [
     cta: 'Open the 2026–27 car',
     projects: [
       { to: '/baja/2026-27#compare',          title: 'What changed',      line: 'Both cars side by side, subsystem by subsystem', image: img('/images/baja-2627/compare/fullcar-iso-2627.webp') },
-      { to: '/baja/2026-27#rear-arm',         title: 'Rear trailing arm', line: 'From 7 of 14 load cases passed to a minimum SF of 1.7', image: img('/images/baja-2627/story/ta-variants-sf.webp') },
+      { to: '/baja/2026-27#rear-arm',         title: 'Rear trailing arm', line: 'From 7 of 14 load cases passed to a minimum SF of 1.71', image: img('/images/baja-2627/story/ta-variants-sf.webp') },
       { to: '/baja/2026-27#front-suspension', title: 'Front suspension',  line: 'Weld-cup spherical bearings in place of bolt-on ball joints', image: img('/images/baja-2627/compare/front-susp-iso-2627.webp') },
       { to: '/baja/2026-27#rear-hub',         title: 'Rear hub',          line: '7075-T6 hub with a wire-EDM spline insert', image: img('/images/baja-2627/compare/rear-corner-2627.webp') },
       { to: '/baja/2026-27#load-calculator',  title: 'Load calculator',   line: 'The in-house tool behind every FEA load case', image: img('/images/baja-2627/story/load-calculator.webp') },
@@ -46,7 +47,8 @@ const cars = [
     imageAlt: 'Car 185 airborne off a dirt jump at competition',
     imageStyle: { objectPosition: 'center 62%' },
     number: 185,
-    name: 'First car',
+    name: 'EJH-412',
+    subtitle: 'The team’s first ever car',
     season: '2025–26',
     status: 'Raced',
     facts: [

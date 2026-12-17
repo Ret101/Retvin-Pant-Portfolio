@@ -92,8 +92,8 @@ export default function Baja2526() {
       {/* ── Hero ── */}
       <header className="detail-head container">
         <div className="detail-head-copy">
-          <h1 className="detail-title"><span className="plate plate-line">2025–26 Car</span></h1>
-          <p className="detail-tag">Car 185, Longhorn Baja Racing's first car. It passed technical inspection and finished 65th of 83.</p>
+          <h1 className="detail-title"><span className="plate plate-line">EJH-412</span></h1>
+          <p className="detail-tag">The 2025–26 car, number 185: Longhorn Baja Racing's first ever car. It passed technical inspection and finished 65th of 83.</p>
           <div className="detail-head-actions">
             <Link to="/baja" className="project-detail-back"><FiArrowLeft aria-hidden="true" /> Longhorn Baja</Link>
           </div>
