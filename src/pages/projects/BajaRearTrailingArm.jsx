@@ -51,6 +51,10 @@ export default function BajaRearTrailingArm() {
               <img src={img('/images/Rear Control Arm Render.png')} alt="Rear control arm render" loading="lazy" />
               <img src={img('/images/Rear Control Arms.png')} alt="Rear control arms CAD" loading="lazy" />
             </div>
+            <p className="fine-print" style={{ marginTop: 10 }}>
+              Because of chassis sizing during assembly, the trailing arm was redone for adjustability, with an
+              oversized heim joint to handle the excessive bending loads.
+            </p>
             <CornerCutaway car="2025-26" end="rear" />
           </div>
         </ScrollReveal>
