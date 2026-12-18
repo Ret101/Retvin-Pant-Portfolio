@@ -2291,3 +2291,8 @@ main:focus { outline: none; }
 .corner-cutaway .arm-figs figure img { aspect-ratio: 4 / 5; object-fit: contain; background: #fff; }
 .season-story { margin-top: 8px; align-items: start; }
 .season-story .split-media video { aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--card-border); }
+.car-views-toggle { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.car-views-toggle button { min-height: 36px; padding: 0 12px; border: 0; background: var(--board-3); color: var(--ink-soft); font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer; transition: background 160ms var(--ease-out), color 160ms var(--ease-out); }
+.car-views-toggle button:hover { color: var(--ink); }
+.car-views-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--ink-on-plate); }
+.car-views-toggle button:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
