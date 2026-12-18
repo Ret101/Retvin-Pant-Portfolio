@@ -67,8 +67,16 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useLayoutEffect(() => {
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
-      return
+      // A lazy page may not have mounted yet (e.g. after a redirect), so wait for the target briefly
+      const id = decodeURIComponent(hash.slice(1))
+      let frame, tries = 0
+      const find = () => {
+        const el = document.getElementById(id)
+        if (el) el.scrollIntoView()
+        else if (++tries < 180) frame = requestAnimationFrame(find)
+      }
+      find()
+      return () => cancelAnimationFrame(frame)
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])

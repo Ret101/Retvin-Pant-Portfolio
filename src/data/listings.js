@@ -84,13 +84,6 @@ export const team = [
     description: 'Technical Captain & Mechanical Designer for three FIRST Robotics Competition robots across the 2023–2024 seasons.',
     to: '/team/frc-robots',
   },
-  {
-    image: img('/images/roadcase.png'),
-    title: 'Robotics Road Case',
-    description: 'FRC Team 5414, compact road case enabling faster competition setup and double normal material capacity.',
-    to: '/team/robotics-roadcase',
-    result: 'Carries about twice the usual materials',
-  },
 ]
 
 export const personal = [

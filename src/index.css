@@ -2320,3 +2320,8 @@ main:focus { outline: none; }
 .rb-mypart { margin-top: 28px; padding: 20px 22px; background: var(--board-2); border: 1px solid var(--card-border); max-width: 780px; }
 .rb-mypart h4 { margin: 0 0 14px; font-size: 1.05rem; color: var(--ink); }
 .rb-mypart .arm-list { margin: 0; }
+.road-case-cad { margin-top: 18px; }
+.road-case-cad summary { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; background: var(--board-3); color: var(--ink); font-weight: 700; font-size: 0.875rem; cursor: pointer; list-style: none; }
+.road-case-cad summary::-webkit-details-marker { display: none; }
+.road-case-cad summary:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.road-case-cad iframe { display: block; margin-top: 12px; border: 0; border-radius: var(--r-media); }

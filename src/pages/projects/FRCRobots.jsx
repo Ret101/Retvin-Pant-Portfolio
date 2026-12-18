@@ -10,6 +10,7 @@ const toc = [
   { id: 'introduction', label: 'Introduction' },
   { id: 'my-contribution', label: 'My Contribution' },
   { id: 'robots',       label: 'Robots'       },
+  { id: 'road-case',    label: 'Road Case'    },
 ]
 
 const robots = [
@@ -116,6 +117,47 @@ export default function FRCRobots() {
           </ScrollReveal>
         ))}
       </div>
+
+      <ScrollReveal>
+        <div id="road-case" className="project-section">
+          <h3>Robotics Road Case</h3>
+          <p>
+            The team's pit case for competitions: a more secure, compact way to carry tools and parts to and
+            from events. It sets up faster, keeps the pit organized and carries about twice the usual
+            materials, enough to help other teams at events too.
+          </p>
+          <ul className="arm-list" style={{ marginTop: 14 }}>
+            <li>Designed the case in Onshape: an upper assembly for COTS (off-the-shelf) parts, for the team or to share, and a lower assembly with tote bins, a battery charger and shelves for each subsystem's toolbox</li>
+            <li>Led assembly of the finished case for competition use</li>
+          </ul>
+          <p className="fine-print" style={{ marginTop: 10 }}>Onshape CAD · 3D printing · CNC mill · shop tools. Roles: designer, assembly lead.</p>
+          <div className="rb-figs is-3">
+            <figure className="is-photo">
+              <img src={img('/images/roadcase at competition.webp')} alt="The road case set up in the team pit at competition" loading="lazy" />
+              <figcaption>In the pit at competition.</figcaption>
+            </figure>
+            <figure>
+              <img src={img('/images/roadcase front view.png')} alt="Road case CAD, front view" loading="lazy" />
+              <figcaption>CAD, front view.</figcaption>
+            </figure>
+            <figure>
+              <img src={img('/images/roadcase iso view.png')} alt="Road case CAD, iso view showing the upper and lower assemblies" loading="lazy" />
+              <figcaption>CAD, iso view: upper COTS storage and lower tote bin assembly.</figcaption>
+            </figure>
+          </div>
+          <details className="road-case-cad">
+            <summary>Open the 3D CAD viewer</summary>
+            <iframe
+              src="https://gmail2144250.autodesk360.com/shares/public/SH30dd5QT870c25f12fc2d0e9604df049a03?mode=embed"
+              width="100%"
+              height="460"
+              loading="lazy"
+              allowFullScreen
+              title="Robotics Road Case CAD"
+            />
+          </details>
+        </div>
+      </ScrollReveal>
 
       <ScrollReveal>
         <Gallery images={gallery} />

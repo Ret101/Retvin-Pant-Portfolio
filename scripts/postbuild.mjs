@@ -15,9 +15,15 @@ const routes = [...app.matchAll(/<Route path="([^"]+)"/g)].map(m => m[1]).filter
 
 // Per-page preview text and image. Project pages read theirs from src/data/projects.js
 // (title, blurb, image), so a new project gets a proper preview without touching this file.
+// Old URLs that now point at a section of another page. The SPA redirects too; this makes a
+// direct visit (and crawlers) go straight there without waiting for the app to load.
+const redirects = {
+  '/team/robotics-roadcase': '/team/frc-robots/#road-case',
+}
+
 const meta = {
   '/industry': { title: 'Industry and Research', description: 'Hardware Retvin Pant designed in internships at Daikin, NASA Johnson Space Center and SPARX Engineering, and in UT Austin research labs.', image: '/images/Daikin/full-cell-cropped.webp' },
-  '/team': { title: 'Team Projects', description: 'Longhorn Baja Racing, a Guadaloop hyperloop bogie, FRC competition robots and a robotics road case.', image: '/images/brownout robot frc.jpg' },
+  '/team': { title: 'Team Projects', description: 'Longhorn Baja Racing, a Guadaloop hyperloop bogie, and FRC competition robots with the team’s road case.', image: '/images/brownout robot frc.jpg' },
   '/personal': { title: 'Personal Projects', description: 'An electric skateboard and a beetleweight combat robot, designed and built on my own.', image: '/images/battlebot.jpg' },
   '/skills': { title: 'Skills', description: 'CAD, analysis, manufacturing, programming and design-process skills, each linked to a project where it was used.', image: '/images/og-image.jpg' },
   '/baja/gallery': { title: 'Longhorn Baja season gallery', description: 'Shop nights, testing days and the people who built car 185, Longhorn Baja Racing’s first car.', image: '/images/home/DSC05988.webp' },
@@ -84,13 +90,20 @@ for (const route of routes) {
   const url = `${SITE}${route}/`
   const m = meta[route]
   if (m) described++
-  const page = withMeta(html, { url, title: m?.title ?? 'Retvin Pant', description: m?.description, image: m?.image })
+  let page = withMeta(html, { url, title: m?.title ?? 'Retvin Pant', description: m?.description, image: m?.image })
+  if (redirects[route]) {
+    const target = `${SITE}${redirects[route]}`
+    page = page
+      .replace(`<link rel="canonical" href="${url}" />`, `<link rel="canonical" href="${target}" />`)
+      .replace('<head>', `<head>
+    <meta http-equiv="refresh" content="0; url=${target}" />`)
+  }
   mkdirSync(join(dist, route), { recursive: true })
   writeFileSync(join(dist, route, 'index.html'), page)
 }
 
 const today = new Date().toISOString().slice(0, 10)
-const entries = routes.map(route => {
+const entries = routes.filter(route => !redirects[route]).map(route => {
   const depth = route === '/' ? 0 : route.split('/').length - 1
   const priority = ['1.0', '0.8', '0.6'][Math.min(depth, 2)]
   const loc = route === '/' ? homeUrl : `${SITE}${route}/`
@@ -101,4 +114,4 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
 )
 
-console.log(`postbuild: wrote ${routes.length - 1} route pages (${described} with their own preview) and a ${routes.length}-URL sitemap`)
+console.log(`postbuild: wrote ${routes.length - 1} route pages (${described} with their own preview) and a ${routes.length - Object.keys(redirects).length}-URL sitemap`)
