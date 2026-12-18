@@ -53,11 +53,11 @@ export const research = [
   },
   {
     image: img('/images/roboball.jpg'),
-    title: 'Roboball',
-    description: 'TEES RAD Lab: engineering prototype developed during a summer research internship.',
-    to: null,
+    title: 'RoboBall',
+    description: 'TEES RAD Lab: ball mold, mounts and actuators for the RoboBall spherical robots, plus the Ariadne sensor-package deployer.',
+    to: '/industry/roboball',
+    result: 'Co-author on the Ariadne deployer paper',
     tag: 'TEES RAD Lab · Summer 2025',
-    restricted: true,
   },
 ]
 

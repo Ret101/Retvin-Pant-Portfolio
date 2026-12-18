@@ -14,6 +14,7 @@ const Skills = lazy(load.Skills = () => import('./pages/Skills'))
 const SwarmHeatedBed = lazy(load.SwarmHeatedBed = () => import('./pages/projects/SwarmHeatedBed'))
 const SwarmExtruder = lazy(load.SwarmExtruder = () => import('./pages/projects/SwarmExtruder'))
 const SpringSteelWheel = lazy(load.SpringSteelWheel = () => import('./pages/projects/SpringSteelWheel'))
+const RoboBall = lazy(load.RoboBall = () => import('./pages/projects/RoboBall'))
 const Daikin = lazy(load.Daikin = () => import('./pages/projects/Daikin'))
 const CandySorter = lazy(load.CandySorter = () => import('./pages/projects/CandySorter'))
 const LonghornBaja = lazy(load.LonghornBaja = () => import('./pages/projects/LonghornBaja'))
@@ -99,6 +100,7 @@ function AnimatedRoutes() {
         <Route path="/industry/swarm-extruder"    element={<PT><SwarmExtruder /></PT>} />
         <Route path="/industry/spring-steel-wheel" element={<PT><SpringSteelWheel /></PT>} />
         <Route path="/industry/candy-sorter"      element={<PT><CandySorter /></PT>} />
+        <Route path="/industry/roboball"          element={<PT><RoboBall /></PT>} />
         <Route path="/industry/daikin"            element={<PT><Daikin /></PT>} />
         <Route path="/baja"                        element={<PT><LonghornBaja /></PT>} />
         <Route path="/baja/2025-26"                element={<PT><Baja2526 /></PT>} />

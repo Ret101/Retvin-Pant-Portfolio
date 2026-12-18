@@ -26,6 +26,7 @@ const meta = {
   '/baja/2026-27/front-control-arms': { title: 'Front Control Arms, Theseus', description: 'Longhorn Baja 2026–27 front control arms: 6061-T6 upper and 4130 lower A-arms on weld-cup spherical bearings. In development.', image: '/images/baja-2627/story/front-arm-card.webp' },
   '/baja/2026-27/rear-trailing-arm': { title: 'Rear Semi-Trailing Arm, Theseus', description: 'Longhorn Baja 2026–27 rear trailing arm: a machined 7075-T6 plate arm taken from 7 of 14 load cases passed to a minimum SF of 1.71. In development.', image: '/images/baja-2627/story/trailing-arm-card.webp' },
   '/baja/2026-27/weld-cups': { title: 'Weld Cups, Theseus', description: 'Longhorn Baja 2026–27 weld cups: spherical bearings press-fit into machined cups welded to each control arm end. In development.', image: '/images/baja-2627/story/weld-cup-iso.webp' },
+  '/industry/roboball': { title: 'RoboBall', description: 'Summer 2025 research internship at the Texas A&M RAD Lab: RoboBall spherical robots and the Ariadne sensor-package deployer.', image: '/images/roboball/ball-field.webp' },
   '/team/frc-robots/additional': { title: 'Additional FRC designs', description: 'Other mechanisms designed for FRC Team 5414.', image: '/images/additional robot design.png' },
 }
 const projects = readFileSync('src/data/projects.js', 'utf8')

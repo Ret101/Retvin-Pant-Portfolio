@@ -2296,3 +2296,4 @@ main:focus { outline: none; }
 .car-views-toggle button:hover { color: var(--ink); }
 .car-views-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--ink-on-plate); }
 .car-views-toggle button:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.arm-figs figure.is-photo img { object-fit: cover; }
