@@ -2,6 +2,7 @@ import DetailPage from '../../components/DetailPage'
 import ScrollReveal from '../../components/ScrollReveal'
 import Gallery from '../../components/Gallery'
 import StickyTOC from '../../components/StickyTOC'
+import CornerCutaway from '../../components/CornerCutaway'
 import img from '../../img'
 import { SharedIntro, SharedLoads, LessonsIntro, OverallLessonCards, sharedGallery, sharedToc, feaGroups, FeaGroup, ResultsTable, LoadsInflatedCallout, buildGroups, BuildGroup, trussNote } from './controlArms2526'
 
@@ -50,6 +51,7 @@ export default function BajaRearTrailingArm() {
               <img src={img('/images/Rear Control Arm Render.png')} alt="Rear control arm render" loading="lazy" />
               <img src={img('/images/Rear Control Arms.png')} alt="Rear control arms CAD" loading="lazy" />
             </div>
+            <CornerCutaway car="2025-26" end="rear" />
           </div>
         </ScrollReveal>
 

@@ -3,6 +3,7 @@ import DetailPage from '../../components/DetailPage'
 import ScrollReveal from '../../components/ScrollReveal'
 import StickyTOC from '../../components/StickyTOC'
 import LoopVideo from '../../components/LoopVideo'
+import CornerCutaway from '../../components/CornerCutaway'
 import img from '../../img'
 
 // The three 2026–27 (Theseus) part write-ups. The car is still being built, so each page is marked
@@ -46,6 +47,7 @@ export function FrontControlArms2627() {
               <img src={img('/images/baja-2627/story/front-arm-card.webp')} alt="CAD of the 2026–27 front lower control arm with its weld cups" loading="lazy" style={{ background: '#fff' }} />
               <figcaption>Front lower arm with its weld cups (CAD).</figcaption>
             </figure>
+            <CornerCutaway car="2026-27" end="front" />
           </div>
         </ScrollReveal>
 
@@ -112,6 +114,7 @@ export function RearTrailingArm2627() {
               </table>
             </div>
             <p className="fine-print" style={{ marginTop: 12 }}>Why: less unsprung mass and no welds on the arm, made in-house; the clevis removes a stress hot spot.</p>
+            <CornerCutaway car="2026-27" end="rear" />
           </div>
         </ScrollReveal>
 

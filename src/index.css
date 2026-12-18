@@ -2286,3 +2286,6 @@ main:focus { outline: none; }
 /* Wide tables scroll sideways on phones; say so */
 .scroll-hint { display: none; }
 @media (max-width: 640px) { .project-section .scroll-hint, .scroll-hint { display: block; margin: 12px 0 6px; font-size: 0.8125rem; color: var(--ink-soft); } }
+
+.corner-cutaway { margin-top: 28px; }
+.corner-cutaway .arm-figs figure img { aspect-ratio: 4 / 5; object-fit: contain; background: #fff; }

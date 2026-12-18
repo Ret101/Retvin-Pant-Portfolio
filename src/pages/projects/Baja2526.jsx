@@ -220,6 +220,17 @@ export default function Baja2526() {
                 extended CV axles) fell out of the rear differential multiple times. We still completed 3
                 full laps.
               </p>
+              <figure className="split-media" style={{ marginTop: 24, maxWidth: 960 }}>
+                <video
+                  src={img('/images/baja/ohio-endurance.mp4')}
+                  poster={img('/images/baja/ohio-endurance-poster.webp')}
+                  controls
+                  preload="none"
+                  playsInline
+                  aria-label="Onboard footage of car 185 in the endurance race at competition in Ohio"
+                />
+                <figcaption>Onboard with car 185 in the endurance race at competition in Ohio.</figcaption>
+              </figure>
             </div>
           </ScrollReveal>
 
