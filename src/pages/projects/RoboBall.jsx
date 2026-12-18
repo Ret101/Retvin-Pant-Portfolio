@@ -47,12 +47,38 @@ export default function RoboBall() {
         <ScrollReveal>
           <div id="my-work" className="project-section">
             <h3>My Work</h3>
-            <ul className="arm-list">
-              <li>Designed and tested a custom 2 ft ball mold that improved assembly time in manufacturing</li>
-              <li>Designed mounting solutions for the 6 ft and 2 ft balls in SolidWorks</li>
-              <li>Assembled harmonic drive actuators</li>
-              <li>Helped test the 6 ft and 2 ft balls</li>
-            </ul>
+            <div className="lessons-grid">
+              <div className="lesson-card lesson-card-key">
+                <h4 className="lesson-card-title">Ball Mold &amp; Poka-Yoke Shell</h4>
+                <span className="lesson-card-tag">Design</span>
+                <p>
+                  Designed and tested a custom 2 ft ball mold that improved assembly time in manufacturing, and
+                  developed a poka-yoke (mistake-proof) shell so the pieces can only go together one way.
+                </p>
+              </div>
+              <div className="lesson-card">
+                <h4 className="lesson-card-title">Mounting Solutions</h4>
+                <span className="lesson-card-tag">SolidWorks</span>
+                <p>
+                  Designed a range of mounts for the 6 ft and 2 ft balls in SolidWorks, including the wheeled
+                  mounting frame below.
+                </p>
+              </div>
+              <div className="lesson-card">
+                <h4 className="lesson-card-title">Motor &amp; Ball Assembly</h4>
+                <span className="lesson-card-tag">Build</span>
+                <p>
+                  Assembled the harmonic drive actuators and motors, and assembled the ball itself.
+                </p>
+              </div>
+              <div className="lesson-card">
+                <h4 className="lesson-card-title">Full-Ball Testing &amp; Crater Data</h4>
+                <span className="lesson-card-tag">Testing</span>
+                <p>
+                  Tested the complete 6 ft and 2 ft balls, and took the ball out to craters for data collection.
+                </p>
+              </div>
+            </div>
             <div className="arm-figs" style={{ marginTop: 24 }}>
               <figure className="is-photo">
                 <img src={img('/images/roboball/ball-mold.webp')} alt="Printed ball mold section held in two hands" loading="lazy" />
