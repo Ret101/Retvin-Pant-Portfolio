@@ -6,7 +6,6 @@ import ProjectCard from '../../components/ProjectCard'
 import StickyTOC from '../../components/StickyTOC'
 import ProjectNav from '../../components/ProjectNav'
 import FullCarIntegration from '../../components/FullCarIntegration'
-import LoopVideo from '../../components/LoopVideo'
 import img from '../../img'
 
 const toc = [
@@ -14,7 +13,6 @@ const toc = [
   { id: 'parts',              label: 'Parts I Worked On'    },
   { id: 'design-philosophy',  label: 'Design Philosophy'    },
   { id: 'system-integration', label: 'Full Car Integration' },
-  { id: 'motion',             label: 'In Motion'            },
   { id: 'season-results',     label: 'Season Story'         },
 ]
 
@@ -88,15 +86,6 @@ const subprojects25 = [
     to: '/baja/master-sketch',
     inProgress: false,
   },
-]
-
-// The car's suspension, cycled in Lotus Shark and in CAD (the same clips as the Control Arms page)
-const motionClips = [
-  { src: '/images/home/lotus-shark-roll.mp4', poster: '/images/posters/lotus-shark-animation.webp', caption: 'Lotus Shark model of the suspension, cycling through its travel', wide: true },
-  { src: '/images/full-car/front-bump-droop.mp4', poster: '/images/full-car/front-bump-droop-poster.webp', caption: 'Front suspension through bump and droop' },
-  { src: '/images/full-car/rear-bump-droop.mp4',  poster: '/images/full-car/rear-bump-droop-poster.webp',  caption: 'Rear suspension through bump and droop' },
-  { src: '/images/full-car/rear-roll.mp4',        poster: '/images/full-car/rear-roll-poster.webp',        caption: 'Rear suspension in roll' },
-  { src: '/images/full-car/side-bump-droop.mp4',  poster: '/images/full-car/side-bump-droop-poster.webp',  caption: 'Side view, bump and droop' },
 ]
 
 const bodyText = { color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, maxWidth: 760 }
@@ -216,20 +205,6 @@ export default function Baja2526() {
                 <li>Resolved conflicts between suspension travel, drivetrain routing, and chassis packaging as the design iterated</li>
               </ul>
               <FullCarIntegration />
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div id="motion" className="project-section">
-              <h3 style={{ fontSize: '1.6rem' }}>Suspension in Motion</h3>
-              <div className="motion-grid">
-                {motionClips.map(c => (
-                  <figure key={c.src} className={c.wide ? 'is-wide' : undefined}>
-                    <LoopVideo src={c.src} poster={c.poster} label={c.caption} />
-                    <figcaption>{c.caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
             </div>
           </ScrollReveal>
 
