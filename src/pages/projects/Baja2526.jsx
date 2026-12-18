@@ -211,26 +211,30 @@ export default function Baja2526() {
           <ScrollReveal>
             <div id="season-results" className="project-section">
               <h3 style={{ fontSize: '1.6rem' }}>Season Story</h3>
-              <p style={bodyText}>
-                As a first-year team, the main goal at competition was to pass technical inspection, which
-                we did. The car also passed the dynamic brake check and finished 65th overall out of 83 teams.
-              </p>
-              <p style={{ ...bodyText, marginTop: 16 }}>
-                We then competed in the endurance race, where the driveshaft (a separate part from the
-                extended CV axles) fell out of the rear differential multiple times. We still completed 3
-                full laps.
-              </p>
-              <figure className="split-media" style={{ marginTop: 24, maxWidth: 960 }}>
-                <video
-                  src={img('/images/baja/ohio-endurance.mp4')}
-                  poster={img('/images/baja/ohio-endurance-poster.webp')}
-                  controls
-                  preload="none"
-                  playsInline
-                  aria-label="Onboard footage of car 185 in the endurance race at competition in Ohio"
-                />
-                <figcaption>Onboard with car 185 in the endurance race at competition in Ohio.</figcaption>
-              </figure>
+              <div className="split-section season-story">
+                <div className="split-copy">
+                  <p style={bodyText}>
+                    As a first-year team, the main goal at competition was to pass technical inspection, which
+                    we did. The car also passed the dynamic brake check and finished 65th overall out of 83 teams.
+                  </p>
+                  <p style={{ ...bodyText, marginTop: 16 }}>
+                    We then competed in the endurance race, where the driveshaft (a separate part from the
+                    extended CV axles) fell out of the rear differential multiple times. We still completed 3
+                    full laps.
+                  </p>
+                </div>
+                <figure className="split-media">
+                  <video
+                    src={img('/images/baja/ohio-endurance.mp4')}
+                    poster={img('/images/baja/ohio-endurance-poster.webp')}
+                    controls
+                    preload="none"
+                    playsInline
+                    aria-label="Onboard footage of car 185 in the endurance race at competition in Ohio"
+                  />
+                  <figcaption>Onboard with car 185 in the endurance race at competition in Ohio.</figcaption>
+                </figure>
+              </div>
             </div>
           </ScrollReveal>
 

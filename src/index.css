@@ -2289,3 +2289,5 @@ main:focus { outline: none; }
 
 .corner-cutaway { margin-top: 28px; }
 .corner-cutaway .arm-figs figure img { aspect-ratio: 4 / 5; object-fit: contain; background: #fff; }
+.season-story { margin-top: 8px; align-items: start; }
+.season-story .split-media video { aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--card-border); }
