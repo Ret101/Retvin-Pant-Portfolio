@@ -7,9 +7,56 @@ import img from '../../img'
 // by the lab. Sources: the lab's public RoboBall III page, the internship slide, and the Ariadne paper's
 // author list and abstract. The paper's publication status is deliberately not stated.
 
+// One section per piece of work. Points use only what the owner has stated (slide + follow-ups).
+const work = [
+  {
+    id: 'ball-mold', tag: 'Design', title: 'Ball Mold & Poka-Yoke Shell',
+    points: [
+      'Designed and tested a custom 2 ft ball mold that improved assembly time in manufacturing',
+      'Developed a poka-yoke (mistake-proof) shell so the pieces can only go together one way',
+    ],
+    figs: [
+      { src: '/images/roboball/ball-mold.webp', photo: true, alt: 'Printed ball mold section held in two hands', caption: 'Ball mold work.' },
+      { src: '/images/roboball/ball-cad.webp', alt: 'CAD of a spherical shell with an internal ring', caption: 'Ball shell (CAD).' },
+      { src: '/images/roboball/shell-coating.webp', photo: true, alt: 'A ball shell being spray coated in a booth', caption: 'Shell coating.' },
+    ],
+  },
+  {
+    id: 'mounts', tag: 'SolidWorks', title: 'Mounting Solutions',
+    points: [
+      'Designed a range of mounts for the 6 ft and 2 ft balls in SolidWorks',
+      'Includes the wheeled mounting frame shown here',
+    ],
+    figs: [
+      { src: '/images/roboball/mount-cad.webp', alt: 'SolidWorks CAD of a wheeled mounting frame', caption: 'Mounting frame (SolidWorks).' },
+    ],
+  },
+  {
+    id: 'assembly', tag: 'Build', title: 'Motor & Ball Assembly',
+    points: [
+      'Assembled the harmonic drive actuators and motors',
+      'Assembled the ball itself',
+    ],
+    figs: [
+      { src: '/images/roboball/electronics.webp', photo: true, alt: 'Electronics and battery packs inside a RoboBall frame', caption: 'Internal electronics.' },
+      { src: '/images/roboball/lab-robot.webp', photo: true, alt: 'Retvin Pant in the RAD Lab beside RoboBall hardware', caption: 'At the RAD Lab.' },
+    ],
+  },
+  {
+    id: 'testing', tag: 'Testing', title: 'Full-Ball Testing & Crater Data',
+    points: [
+      'Tested the complete 6 ft and 2 ft balls',
+      'Took the ball out to craters for data collection',
+    ],
+    figs: [
+      { src: '/images/roboball/ball-field.webp', photo: true, alt: 'RoboBall shell sitting in a grassy field', caption: 'RoboBall out in the field.' },
+    ],
+  },
+]
+
 const toc = [
   { id: 'roboball', label: 'What RoboBall Is' },
-  { id: 'my-work',  label: 'My Work'          },
+  ...work.map(w => ({ id: w.id, label: w.title })),
   { id: 'ariadne',  label: 'Ariadne'          },
   { id: 'skills',   label: 'Skills'           },
 ]
@@ -46,68 +93,47 @@ export default function RoboBall() {
 
         <ScrollReveal>
           <div id="my-work" className="project-section">
-            <h3>My Work</h3>
-            <div className="lessons-grid">
-              <div className="lesson-card lesson-card-key">
-                <h4 className="lesson-card-title">Ball Mold &amp; Poka-Yoke Shell</h4>
-                <span className="lesson-card-tag">Design</span>
-                <p>
-                  Designed and tested a custom 2 ft ball mold that improved assembly time in manufacturing, and
-                  developed a poka-yoke (mistake-proof) shell so the pieces can only go together one way.
-                </p>
-              </div>
-              <div className="lesson-card">
-                <h4 className="lesson-card-title">Mounting Solutions</h4>
-                <span className="lesson-card-tag">SolidWorks</span>
-                <p>
-                  Designed a range of mounts for the 6 ft and 2 ft balls in SolidWorks, including the wheeled
-                  mounting frame below.
-                </p>
-              </div>
-              <div className="lesson-card">
-                <h4 className="lesson-card-title">Motor &amp; Ball Assembly</h4>
-                <span className="lesson-card-tag">Build</span>
-                <p>
-                  Assembled the harmonic drive actuators and motors, and assembled the ball itself.
-                </p>
-              </div>
-              <div className="lesson-card">
-                <h4 className="lesson-card-title">Full-Ball Testing &amp; Crater Data</h4>
-                <span className="lesson-card-tag">Testing</span>
-                <p>
-                  Tested the complete 6 ft and 2 ft balls, and took the ball out to craters for data collection.
-                </p>
-              </div>
-            </div>
-            <div className="arm-figs" style={{ marginTop: 24 }}>
-              <figure className="is-photo">
-                <img src={img('/images/roboball/ball-mold.webp')} alt="Printed ball mold section held in two hands" loading="lazy" />
-                <figcaption>Ball mold work.</figcaption>
-              </figure>
-              <figure>
-                <img src={img('/images/roboball/mount-cad.webp')} alt="SolidWorks CAD of a wheeled mounting frame" loading="lazy" />
-                <figcaption>Mounting frame (SolidWorks).</figcaption>
-              </figure>
-              <figure>
-                <img src={img('/images/roboball/ball-cad.webp')} alt="CAD of a spherical shell with an internal ring" loading="lazy" />
-                <figcaption>Ball shell (CAD).</figcaption>
-              </figure>
-              <figure className="is-photo">
-                <img src={img('/images/roboball/shell-coating.webp')} alt="A ball shell being spray coated in a booth" loading="lazy" />
-                <figcaption>Shell coating.</figcaption>
-              </figure>
-              <figure className="is-photo">
-                <img src={img('/images/roboball/electronics.webp')} alt="Electronics and battery packs inside a RoboBall frame" loading="lazy" />
-                <figcaption>Internal electronics.</figcaption>
-              </figure>
-              <figure className="is-photo">
-                <img src={img('/images/roboball/lab-robot.webp')} alt="Retvin Pant in the RAD Lab beside RoboBall hardware" loading="lazy" />
-                <figcaption>At the RAD Lab.</figcaption>
-              </figure>
+            <h3>My Work at a Glance</h3>
+            <div className="rb-index">
+              {work.map(w => (
+                <a key={w.id} href={`#${w.id}`} className="rb-index-item">
+                  <span className="lesson-card-tag">{w.tag}</span>
+                  <strong>{w.title}</strong>
+                </a>
+              ))}
             </div>
           </div>
         </ScrollReveal>
 
+        {work.map(w => (
+          <div key={w.id} id={w.id}>
+            <div className="section-marker">
+              <div className="section-marker-inner">{w.title}</div>
+            </div>
+            <ScrollReveal>
+              <div className="project-section split-section rb-project">
+                <div className="split-copy">
+                  <span className="lesson-card-tag">{w.tag}</span>
+                  <ul className="arm-list">
+                    {w.points.map(pt => <li key={pt}>{pt}</li>)}
+                  </ul>
+                </div>
+                <div className={`arm-figs${w.figs.length === 1 ? ' is-single' : ''}`}>
+                  {w.figs.map((f, i) => (
+                    <figure key={f.src} className={[f.photo && 'is-photo', w.figs.length === 3 && i === 0 && 'is-wide'].filter(Boolean).join(' ') || undefined}>
+                      <img src={img(f.src)} alt={f.alt} loading="lazy" />
+                      <figcaption>{f.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        ))}
+
+        <div className="section-marker">
+          <div className="section-marker-inner">Ariadne</div>
+        </div>
         <ScrollReveal>
           <div id="ariadne" className="project-section">
             <h3>Ariadne: A Sensor Package Deployer for RoboBall III</h3>
@@ -126,7 +152,7 @@ export default function RoboBall() {
               Aaron Villanueva, Retvin Pant, Derek J. Pravecek, and Robert O. Ambrose. Robotics and
               Automation Design (RAD) Lab, Texas A&amp;M University.
             </p>
-            <h4 className="fea-group-title">My Part</h4>
+            <h4 className="fea-group-title" style={{ marginTop: 24 }}>My Part</h4>
             <ul className="arm-list">
               <li>Worked on initial designs for the CubeSat sensor package prototypes in CAD</li>
               <li>Fabricated and machined prototype hardware</li>
@@ -136,9 +162,11 @@ export default function RoboBall() {
           </div>
         </ScrollReveal>
 
+        <div className="section-marker">
+          <div className="section-marker-inner">Skills Developed</div>
+        </div>
         <ScrollReveal>
           <div id="skills" className="project-section">
-            <h3>Skills Developed</h3>
             <ul className="arm-list">
               <li>Using Mastercam</li>
               <li>Operating HAAS 3- and 5-axis CNC mills and a lathe</li>
