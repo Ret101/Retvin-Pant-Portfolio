@@ -18,17 +18,18 @@ const work = [
     figs: [
       { src: '/images/roboball/ball-mold.webp', photo: true, alt: 'Printed ball mold section held in two hands', caption: 'Ball mold work.' },
       { src: '/images/roboball/ball-cad.webp', alt: 'CAD of a spherical shell with an internal ring', caption: 'Ball shell (CAD).' },
-      { src: '/images/roboball/shell-coating.webp', photo: true, alt: 'A ball shell being spray coated in a booth', caption: 'Shell coating.' },
+      { src: '/images/roboball/shell-coating.webp', photo: true, alt: 'A ball shell being spray coated in a booth', caption: 'Shell being coated.' },
     ],
   },
   {
     id: 'mounts', tag: 'SolidWorks', title: 'Mounting Solutions',
     points: [
       'Designed a range of mounts for the 6 ft and 2 ft balls in SolidWorks',
-      'Includes the wheeled mounting frame shown here',
+      'Designed the rotating cart that holds the shell while a UR5e arm sprays its coating autonomously',
+      'Turning the shell under the arm keeps the coating an even thickness all the way around, with no thick spots that could hurt traction',
     ],
     figs: [
-      { src: '/images/roboball/mount-cad.webp', alt: 'SolidWorks CAD of a wheeled mounting frame', caption: 'Mounting frame (SolidWorks).' },
+      { src: '/images/roboball/mount-cad.webp', alt: 'SolidWorks CAD of the wheeled rotating cart that turns the ball shell for coating', caption: 'Rotating cart for robotic shell coating (SolidWorks).' },
     ],
   },
   {
@@ -111,16 +112,16 @@ export default function RoboBall() {
               <div className="section-marker-inner">{w.title}</div>
             </div>
             <ScrollReveal>
-              <div className="project-section split-section rb-project">
+              <div className="project-section rb-project">
                 <div className="split-copy">
                   <span className="lesson-card-tag">{w.tag}</span>
                   <ul className="arm-list">
                     {w.points.map(pt => <li key={pt}>{pt}</li>)}
                   </ul>
                 </div>
-                <div className={`arm-figs${w.figs.length === 1 ? ' is-single' : ''}`}>
-                  {w.figs.map((f, i) => (
-                    <figure key={f.src} className={[f.photo && 'is-photo', w.figs.length === 3 && i === 0 && 'is-wide'].filter(Boolean).join(' ') || undefined}>
+                <div className={`rb-figs is-${w.figs.length}`}>
+                  {w.figs.map(f => (
+                    <figure key={f.src} className={f.photo ? 'is-photo' : undefined}>
                       <img src={img(f.src)} alt={f.alt} loading="lazy" />
                       <figcaption>{f.caption}</figcaption>
                     </figure>

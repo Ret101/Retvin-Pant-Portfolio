@@ -2301,9 +2301,19 @@ main:focus { outline: none; }
 .rb-index-item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--board-2); border: 1px solid var(--card-border); text-decoration: none !important; color: var(--ink) !important; transition: border-color 160ms var(--ease-out); }
 .rb-index-item:hover { border-color: var(--blue-text); }
 .rb-index-item strong { font-size: 1rem; line-height: 1.3; }
-.rb-project { align-items: start; }
 .rb-project .arm-list { margin-top: 10px; }
 @media (max-width: 900px) { .rb-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .rb-index { grid-template-columns: minmax(0, 1fr); } }
 .arm-figs.is-single { grid-template-columns: minmax(0, 1fr); }
 .arm-figs figure.is-wide.is-photo img { aspect-ratio: 16 / 9; }
+.rb-figs { display: grid; gap: 14px; margin-top: 20px; }
+.rb-figs.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rb-figs.is-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rb-figs.is-3 figure:first-child { grid-column: 1 / -1; }
+.rb-figs.is-3 figure:first-child img { aspect-ratio: 16 / 9; }
+.rb-figs figure { margin: 0; min-width: 0; }
+.rb-figs img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: var(--r-media); }
+.rb-figs.is-1 img { aspect-ratio: 16 / 9; }
+.rb-figs figure.is-photo img { object-fit: cover; }
+.rb-figs figcaption { margin-top: 8px; font-size: var(--step-small); color: var(--ink-soft); }
+@media (max-width: 700px) { .rb-figs.is-2, .rb-figs.is-3 { grid-template-columns: minmax(0, 1fr); } }
