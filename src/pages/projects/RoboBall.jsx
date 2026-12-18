@@ -153,13 +153,15 @@ export default function RoboBall() {
               Aaron Villanueva, Retvin Pant, Derek J. Pravecek, and Robert O. Ambrose. Robotics and
               Automation Design (RAD) Lab, Texas A&amp;M University.
             </p>
-            <h4 className="fea-group-title" style={{ marginTop: 24 }}>My Part</h4>
+            <div className="rb-mypart">
+            <h4>My Part</h4>
             <ul className="arm-list">
               <li>Worked on initial designs for the CubeSat sensor package prototypes in CAD</li>
               <li>Fabricated and machined prototype hardware</li>
               <li>Helped with testing</li>
               <li>Co-author on the paper</li>
             </ul>
+            </div>
           </div>
         </ScrollReveal>
 

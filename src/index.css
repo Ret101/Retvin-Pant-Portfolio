@@ -2317,3 +2317,6 @@ main:focus { outline: none; }
 .rb-figs figure.is-photo img { object-fit: cover; }
 .rb-figs figcaption { margin-top: 8px; font-size: var(--step-small); color: var(--ink-soft); }
 @media (max-width: 700px) { .rb-figs.is-2, .rb-figs.is-3 { grid-template-columns: minmax(0, 1fr); } }
+.rb-mypart { margin-top: 28px; padding: 20px 22px; background: var(--board-2); border: 1px solid var(--card-border); max-width: 780px; }
+.rb-mypart h4 { margin: 0 0 14px; font-size: 1.05rem; color: var(--ink); }
+.rb-mypart .arm-list { margin: 0; }
