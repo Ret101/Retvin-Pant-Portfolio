@@ -2289,3 +2289,7 @@ main:focus { outline: none; }
 
 .corner-cutaway { margin-top: 28px; }
 .corner-cutaway .arm-figs figure img { aspect-ratio: 4 / 5; object-fit: contain; background: #fff; }
+
+/* Draft pages (RoboBall, pending lab approval) */
+.draft-banner { background: var(--orange); color: var(--ink-on-plate); padding: 12px 16px; margin-bottom: 28px; font-weight: 600; }
+.arm-figs figure.is-photo img { object-fit: cover; }
