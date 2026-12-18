@@ -137,8 +137,9 @@ export default function App() {
       <ScrollToTop />
       <PreloadPages />
       <PageTitle />
+      <a href="#main" className="skip-link">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <AnimatedRoutes />
       </main>
       <Footer />

@@ -56,6 +56,7 @@ const cellStyle = {
 function DataTable({ columns, rows, note }) {
   return (
     <>
+      <p className="scroll-hint" aria-hidden="true">Scroll sideways for the full table →</p>
       <div style={{ overflowX: 'auto', border: '1px solid var(--card-border)', borderRadius: 'var(--radius-sm)', background: 'var(--card-bg)' }}>
         <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: 'var(--step-body)' }}>
           <thead>
@@ -340,7 +341,7 @@ export default function Daikin() {
             rows={[
               { cells: ['Daily production', '5,954 tubes', '10,484 tubes *', '76% increase'] },
               { cells: ['Peak historical production', '9,516 tubes', '10,484 tubes *', '10% increase'] },
-              { cells: ['Labor to run', '4 operators per shift (8 total)', '1 operator per shift overseeing both cells (2 total)', '6 positions reduced'] },
+              { cells: ['Labor to run', '4 operators per shift (8 total)', '1 operator per shift overseeing both cells (2 total)', '6 operators freed for other work'] },
               { cells: ['Manual handling', 'High', 'Low', '—'] },
               { cells: ['Ergonomic risk', 'High repetition of movements', 'Reduced repetitive movements', '—'] },
             ]}

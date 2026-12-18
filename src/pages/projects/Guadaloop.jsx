@@ -48,7 +48,7 @@ export default function Guadaloop() {
           <p>
             The bogie must do three conflicting things at once: magnetically levitate the pod above
             the track for low-resistance propulsion, absorb high-cycle vibration from track
-            irregularities without transmitting shock to the chassis above, and, in a power failure , 
+            irregularities without transmitting shock to the chassis above, and, in a power failure, 
             transition from full magnetic hover to a controlled pneumatic stop fast enough to avoid
             structural overload. Designing for that failure scenario was the central structural problem.
           </p>
@@ -116,7 +116,7 @@ export default function Guadaloop() {
             vertical impact and longitudinal deceleration force the bogie structure ever sees.
             FEA was run across this scenario to evaluate peak stress in all critical members and
             calculate factor of safety. The analysis confirmed the structural geometry was sufficient
-           , and identified two members where margin was tighter than desired, leading to a cross-section
+            and identified two members where margin was tighter than desired, leading to a cross-section
             increase before finalizing the design.
           </p>
           <img

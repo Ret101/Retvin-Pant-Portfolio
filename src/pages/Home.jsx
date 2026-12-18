@@ -174,7 +174,7 @@ export default function Home() {
               </a>
               <span className="pit-social">
                 <a href="https://github.com/Ret101" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FiGithub /></a>
-                <a href="http://www.linkedin.com/in/retvin-pant" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
+                <a href="https://www.linkedin.com/in/retvin-pant" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
               </span>
             </div>
           </div>

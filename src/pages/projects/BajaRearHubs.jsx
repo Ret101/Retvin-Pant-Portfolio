@@ -40,7 +40,7 @@ export default function BajaRearHubs() {
           <h3>Engineering Challenge</h3>
           <p>
             The rear hub carries drive torque from the axle to the wheel while reacting suspension
-            loads from both upper and lower control arms at the same time. Unlike the front hub, it
+            loads from the semi-trailing arm and toe links at the same time. Unlike the front hub, it
             has to transmit traction forces, so the axle spline interface, bearing preload, and
             structural cross-section all interact with each other. Minimizing unsprung mass at the
             rear also affects traction under throttle, so every gram of material is a tradeoff
@@ -217,7 +217,7 @@ export default function BajaRearHubs() {
         <div id="design-constraints" className="project-section">
           <h3>Design Constraints</h3>
           <ul className="constraint-grid">
-            <li><strong style={{ color: 'var(--text-primary)' }}>Geometry</strong> Ball joint positions fixed by master sketch hardpoints</li>
+            <li><strong style={{ color: 'var(--text-primary)' }}>Geometry</strong> Upright and arm mounting points fixed by master sketch hardpoints</li>
             <li><strong style={{ color: 'var(--text-primary)' }}>Drive interface</strong> Must accept the axle spline profile and transmit full drivetrain torque to the wheel</li>
             <li><strong style={{ color: 'var(--text-primary)' }}>Bearing</strong> Must carry combined radial (cornering) and axial (bump) loads simultaneously</li>
             <li><strong style={{ color: 'var(--text-primary)' }}>Spline interface</strong> Internal spline must be achievable without broaching or wire EDM (cost and access constraints)</li>
@@ -261,9 +261,8 @@ export default function BajaRearHubs() {
         <div id="manufacturing" className="project-section">
           <h3>Manufacturing &amp; Challenges</h3>
           <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--step-body)', lineHeight: 1.75, marginBottom: 24 }}>
-            My approach was to stack CNC-milled plates whose 2D profiles combine to form the spline
-            geometry in 3D. Each plate is within the team's machining capability, and stacking them
-            reproduces the spline pattern with tight tolerances across the full hub depth.
+            My approach was to stack laser-cut plates whose 2D profiles combine to form the spline
+            geometry in 3D. Each plate is a simple 2D cut, and stacking them reproduces the spline pattern with tight tolerances across the full hub depth.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 24 }}>
@@ -311,7 +310,7 @@ export default function BajaRearHubs() {
               </p>
               <p style={{ margin: '10px 0 0', fontSize: 'var(--step-body)', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
                 The other concern was the heat-affected zone (HAZ). Laser cutting heats the
-                material to around 2,500 °C right at the cut edge. 6061 in T-6 condition gets
+                material sharply right at the cut edge. 6061 in T-6 condition gets
                 its strength from controlled precipitation hardening, and that much heat pushes
                 the edge toward an annealed state, reducing hardness and ductility right where
                 the cut was made. I had to account for that softened boundary condition when

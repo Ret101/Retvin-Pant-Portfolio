@@ -80,7 +80,7 @@ export default function CandySorter() {
         <div id="result" className="project-section">
           <h3>Purpose &amp; Result</h3>
           <p>
-            An easily transportable trade show demo showcasing SPARX Engineering's full-stack capabilities , 
+            An easily transportable trade show demo showcasing SPARX Engineering's full-stack capabilities, 
             mechanical design, electronics, and software. The final machine achieved autonomous multi-stage
             self-sorting with approximately 90% accuracy in candy delivery.
           </p>

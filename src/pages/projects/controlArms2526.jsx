@@ -69,6 +69,8 @@ export const feaResults = [
 export function ResultsTable({ side }) {
   const rows = side ? feaResults.filter(r => r.side === side) : feaResults
   return (
+    <>
+    <p className="scroll-hint" aria-hidden="true">Scroll sideways for the full table →</p>
     <div className="fea-table-wrap">
       <table className="fea-table is-results">
         <thead>
@@ -81,6 +83,7 @@ export function ResultsTable({ side }) {
         </tbody>
       </table>
     </div>
+    </>
   )
 }
 

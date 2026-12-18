@@ -41,8 +41,8 @@ export default function SwarmExtruder() {
       <DetailPage
       backTo="/industry"
       backLabel="Industry & Research"
-      tag="UT Austin · FIRE Program"
-      title="Swarm Manufacturing Research – Extruder End Effector"
+      tag="UT SiDi Lab (FIRE Program)"
+      title="Swarm Extruder End Effector"
       heroImage={img('/images/UR5E.jpg')}
       software={['Onshape CAD', 'Ansys', '3D Printing', 'CNC Mill']}
       roles={['Mechanical Design']}
@@ -97,8 +97,8 @@ export default function SwarmExtruder() {
             <div className="decision-card">
               <div className="decision-card-title">Extruder Type, Direct Drive vs. Bowden</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Orbiter direct drive.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>Bowden setup.</span>
+                <span className="decision-chose"><strong>Chose:</strong> Orbiter direct drive.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> Bowden setup.</span>
                 Conformal printing demands consistent retraction at any orientation. A Bowden tube
                 introduces variable filament pressure and sag at non-vertical angles, making flow
                 control unreliable mid-path. Direct drive eliminates that variability and shortens
@@ -108,8 +108,8 @@ export default function SwarmExtruder() {
             <div className="decision-card">
               <div className="decision-card-title">Tool Interface, Quick-Change vs. Fixed Mount</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Toolchanger attachment on final DOF.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>permanent fixed mount.</span>
+                <span className="decision-chose"><strong>Chose:</strong> Toolchanger attachment on final DOF.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> permanent fixed mount.</span>
                 Swarm research requires iterating across multiple end effector types. A quick-change
                 interface allows head swaps without full arm disassembly or recalibration, compressing
                 the test-iterate cycle significantly.

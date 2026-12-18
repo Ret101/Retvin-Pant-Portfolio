@@ -51,7 +51,7 @@ export default function SpringSteelWheel() {
         <div id="engineering-challenge" className="project-section intro-tile">
           <h3>Engineering Challenge</h3>
           <p>
-            This was an early-stage prototype built for initial replicative lunar surface testing,
+            This was an early-stage prototype built for initial simulated lunar surface testing,
             not a flight article. The goal was to build a functional wheel that could be tested on
             Microchariot over a simulated regolith surface to evaluate basic mobility behavior,
             specifically whether spring steel deformation could improve floatation compared to a
@@ -99,8 +99,8 @@ export default function SpringSteelWheel() {
             <div className="decision-card">
               <div className="decision-card-title">Wheel Material, Spring Steel vs. Rigid Aluminum</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Spring steel.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>rigid aluminum shell.</span>
+                <span className="decision-chose"><strong>Chose:</strong> Spring steel.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> rigid aluminum shell.</span>
                 Spring steel deforms elastically under load to increase ground contact area on loose
                 regolith, preventing sinkage without needing air pressure. A rigid wheel would
                 require a much larger diameter to achieve equivalent floatation, driving up mass and
@@ -110,8 +110,8 @@ export default function SpringSteelWheel() {
             <div className="decision-card">
               <div className="decision-card-title">Wheel Architecture, Modular Segments vs. One-Piece</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Modular segments that assemble into a complete wheel.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>monolithic one-piece ring.</span>
+                <span className="decision-chose"><strong>Chose:</strong> Modular segments that assemble into a complete wheel.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> monolithic one-piece ring.</span>
                 Segmented construction allows individual spoke/segment replacement if a section fails
                 during testing, without scrapping the full wheel. It also enables geometry tuning
                 by swapping segment profiles across test runs.
@@ -120,8 +120,8 @@ export default function SpringSteelWheel() {
             <div className="decision-card">
               <div className="decision-card-title">Hub Interface, Universal Adapter vs. Wheel-Specific Mount</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Universal hub that decouples wheel geometry from rover drive system.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>bespoke mount per wheel type.</span>
+                <span className="decision-chose"><strong>Chose:</strong> Universal hub that decouples wheel geometry from rover drive system.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> bespoke mount per wheel type.</span>
                 A universal interface means the rover's hub motor and drivetrain never change between
                 wheel test configurations. Without it, every new wheel design would require a rover-level
                 redesign, multiplying integration time and risk.
@@ -174,7 +174,7 @@ export default function SpringSteelWheel() {
           <h3>Universal Hub Design</h3>
           <p>
             The hub mounts between the rover's hub motor and any wheel under test. It provides a
-            fixed bolt pattern on the motor side and a standardized interface on the wheel side , 
+            fixed bolt pattern on the motor side and a standardized interface on the wheel side, 
             allowing the team to bolt on different wheel geometries in minutes. The geometry was
             also designed to keep wheel centerline aligned with the motor shaft regardless of wheel
             diameter, preventing eccentric loading on the motor bearing.

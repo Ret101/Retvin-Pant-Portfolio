@@ -41,7 +41,7 @@ export default function SwarmHeatedBed() {
       backTo="/industry"
       backLabel="Industry & Research"
       tag="UT SiDi Lab · Research"
-      title="Swarm Manufacturing, Hotswappable Heated Bed"
+      title="Hot-Swappable Heated Bed"
       heroImage={img('/images/heated bed crossbar bending failure.jpg')}
       heroStyle={{ backgroundPosition: 'center 50%' }}
       software={['SolidWorks CAD', 'Ansys FEA', 'KiCAD', '3D Printing', 'CNC Mill']}
@@ -52,9 +52,8 @@ export default function SwarmHeatedBed() {
         <div style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', borderLeft: '3px solid var(--accent)', borderRadius: 'var(--radius-sm)', padding: '16px 20px', marginBottom: 32 }}>
           <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: 'var(--step-body)', color: 'var(--accent-light)', marginBottom: 6, letterSpacing: 0, textTransform: 'none' }}>Project Status: Paused</div>
           <p style={{ margin: 0, fontSize: 'var(--step-body)', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
-            This project is still in progress but currently on hold for lab reasons: the lab has not held
-            meetings this semester. The design, testing, and failure work below reflect where the project
-            stands as of Fall 2026.
+            On hold pending the lab's schedule. The design, testing, and failure work below reflect where
+            the project stands as of Fall 2026.
           </p>
         </div>
       </ScrollReveal>
@@ -97,19 +96,19 @@ export default function SwarmHeatedBed() {
             <div className="decision-card">
               <div className="decision-card-title">Lift Mechanism, Scissor vs. Linear Rail</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Scissor lift driven by NEMA 24 + ball screw.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>direct linear rail lift.</span>
-                A scissor mechanism provides high mechanical advantage at the bottom of stroke (where
-                the bed is heaviest relative to the motor torque requirement), compresses into a low
-                profile when retracted, and keeps the motor mounted stationary rather than riding
-                with the moving mass, reducing the dynamic load on the drive system.
+                <span className="decision-chose"><strong>Chose:</strong> Scissor lift driven by NEMA 24 + ball screw.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> direct linear rail lift.</span>
+                A scissor mechanism compresses into a low profile when retracted and keeps the motor mounted stationary rather than riding
+                with the moving mass, reducing the dynamic load on the drive system. The trade-off is that, driven by a
+                horizontal ball screw, it has its lowest mechanical advantage when fully collapsed, so
+                the screw force is highest at the start of the lift.
               </p>
             </div>
             <div className="decision-card">
               <div className="decision-card-title">Heating, Distributed PCB Array vs. Single Heater</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Array of custom resistive PCBs.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>single centralized heater.</span>
+                <span className="decision-chose"><strong>Chose:</strong> Array of custom resistive PCBs.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> single centralized heater.</span>
                 A single heater creates a thermal gradient across the bed surface, the center runs
                 hot, edges run cold. For consistent FDM layer adhesion the entire surface must be
                 within a tight temperature band. Thermal gradients also cause differential expansion
@@ -156,8 +155,9 @@ export default function SwarmHeatedBed() {
           <p>
             The scissor lift is driven by a NEMA 24 motor through a ball screw, chosen for its
             efficiency and zero-backlash positioning. The ball screw converts motor rotation to
-            linear extension of the scissor linkage with high mechanical advantage at the initial
-            lift stroke, when the bed weight produces maximum torque demand. FEA on the scissor
+            linear extension of the scissor linkage. The linkage has its lowest mechanical advantage
+            at the start of the lift, when it is fully collapsed, so that is where the motor torque
+            demand peaks. FEA on the scissor
             arms confirmed adequate factor of safety under the combined weight of the heated bed
             assembly and maximum expected part mass at full extension.
           </p>
@@ -183,7 +183,7 @@ export default function SwarmHeatedBed() {
         <div id="pcb-testing" className="project-section">
           <h3>Initial PCB Heater Testing</h3>
           <p>
-            First power-on of the PCB heating array revealed the initial power estimates were off , 
+            First power-on of the PCB heating array revealed the initial power estimates were off, 
             the board was drawing around 60 watts, significantly higher than expected. Without a
             thermal temperature gun on hand, I used a page of erasable ink, which disappears
             at 140°F. The heated portion of the page cleared almost instantly on contact. When the

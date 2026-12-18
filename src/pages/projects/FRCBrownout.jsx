@@ -24,7 +24,7 @@ const gallery = [
 const subsystems = [
   { name: 'Base', desc: 'Swerve drive with independent wheel control for both propulsion and rotation. Two swerve modules feature one motor inverted to enable the under-bumper intake design. A bellypan provides clean electronics mounting.', image: img('/images/brownout base assembly.png') },
   { name: 'Intake', desc: 'Under-bumper intake, the robot drives over a game piece, grabs it, pulls it in, and compresses it to send toward the shooter.', image: img('/images/brownout intake assembly.png') },
-  { name: 'Shooter', desc: 'Fed from the under-bumper intake, shoots game pieces into the speaker. Variable angle adjustment enables shots from the opposite side of the field. Three motors: 1 for angle, 2 flywheel. Fins on top enable hub scoring while climbing.', image: img('/images/brownout shooter assembly.png') },
+  { name: 'Shooter', desc: 'Fed from the under-bumper intake, shoots game pieces into the speaker. Variable angle adjustment enables shots from the opposite side of the field. Three motors: 1 for angle, 2 flywheel. Fins on top let it score in the trap while climbing.', image: img('/images/brownout shooter assembly.png') },
   { name: 'Climber and Amp', desc: 'A combined mechanism bolted to the base boxtube. The climber runs along the boxtube and pulls down the field chain to lift the robot. The amp mechanism rotates an upper arm to the amp position and bounces the piece into the amp goal.', image: img('/images/brownout end effector and climber assembly.png') },
 ]
 

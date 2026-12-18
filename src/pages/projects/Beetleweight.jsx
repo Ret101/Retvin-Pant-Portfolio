@@ -73,8 +73,8 @@ export default function Beetleweight() {
             <div className="decision-card">
               <div className="decision-card-title">Chassis Material, TPU vs. Rigid PLA</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>TPU printed at 80% infill.</span>
-                <span className="decision-rejected"><strong>Rejected</strong>rigid PLA or PETG shell.</span>
+                <span className="decision-chose"><strong>Chose:</strong> TPU printed at 80% infill.</span>
+                <span className="decision-rejected"><strong>Rejected:</strong> rigid PLA or PETG shell.</span>
                 TPU deforms elastically under impact and returns to shape, absorbing hit energy instead
                 of fracturing. A rigid material at this weight class shatters under the spinner hits
                 common in beetleweight combat. The 80% infill density balances impact absorption against
@@ -84,10 +84,10 @@ export default function Beetleweight() {
             <div className="decision-card">
               <div className="decision-card-title">Weapon Design, Bolt-Tipped Vertical Spinner</div>
               <p className="decision-card-body">
-                <span className="decision-chose"><strong>Chose</strong>Two large hex bolts mounted at the ends of the spinner bar as strike tips.</span>
+                <span className="decision-chose"><strong>Chose:</strong> Two large hex bolts mounted at the ends of the spinner bar as strike tips.</span>
                 The bolts concentrate mass at the furthest point from the rotation center, maximizing
-                rotational kinetic energy for a given weapon motor RPM. This replicates the eggbeater
-                weapon style used in higher-weight classes, adapted entirely from hardware available at
+                rotational kinetic energy for a given weapon motor RPM. It works like the bar spinners
+                used in heavier weight classes, adapted entirely from hardware available at
                 the makerspace. No custom machined steel required.
               </p>
             </div>
@@ -102,8 +102,7 @@ export default function Beetleweight() {
             The chassis is printed in TPU at 80% infill, a balance of weight savings and extreme
             impact resistance. The vertical spinner bar carries two large hex bolts at each end,
             placing mass at the tip to maximize kinetic energy at contact. Two drive wheels provide
-            maneuverability, and the spinning weapon's gyroscopic forces assist with turning response
-            at speed.
+            maneuverability.
           </p>
           <div className="project-image-grid">
             <img src={img('/images/battlebot.jpg')} alt="Beetleweight battlebot physical" loading="lazy" />
@@ -121,9 +120,8 @@ export default function Beetleweight() {
               <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: 'var(--step-body)', color: 'var(--accent-light)', marginBottom: 6, letterSpacing: 0, textTransform: 'none' }}>Weight Over Limit, On-the-Fly Fix at Competition</div>
               <p style={{ margin: 0, fontSize: 'var(--step-body)', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
                 The assembled robot came in over the 3-pound class limit at weigh-in. With no time to
-                reprint parts, the fix was to drill holes through the TPU chassis frame in regions
-                where infill density was highest, removing material without compromising the primary
-                structural load paths. The robot made weight just before the first match.
+                reprint parts, the fix was to drill holes through the TPU chassis frame away from
+                the primary structural load paths, removing material without weakening them. The robot made weight just before the first match.
               </p>
             </div>
           </div>

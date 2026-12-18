@@ -87,7 +87,7 @@ export default function Footer() {
             </a>
           </li>
           <li>
-            <a href="http://www.linkedin.com/in/retvin-pant" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/in/retvin-pant" target="_blank" rel="noopener noreferrer">
               <span className="contact-label">LinkedIn</span>
               <span className="contact-value">in/retvin-pant <FiArrowUpRight aria-hidden="true" /></span>
             </a>

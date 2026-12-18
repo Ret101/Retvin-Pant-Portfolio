@@ -26,7 +26,7 @@ const subsystems = [
   { name: 'Arm', desc: 'Single degree-of-freedom arm at a 5° angle enabling game piece placement at every scoring position. Designed for easy assembly and disassembly using #10-32 SHCS and ¼-20 BHCS fasteners.', image: img('/images/rooty arm assembly.png') },
   { name: 'Cone Intake', desc: 'Mounted to the end of the arm, picks up cone game pieces from all positions quickly and accurately.', image: img('/images/rooty frc robot arm intake assembly.png') },
   { name: 'Intake', desc: 'Picks up cube game pieces from the ground using the natural pliability of the cube to feed it into the shooter.', image: img('/images/rooty frc robot intake assembly.png') },
-  { name: 'Shooter', desc: 'Shoots cube pieces, treated like a ball due to their pliability. The cube is compressed and shot into scoring hubs with high accuracy.', image: img('/images/rooty frc robot shooter assembly.png') },
+  { name: 'Shooter', desc: 'Shoots cube pieces, treated like a ball due to their pliability. The cube is compressed and shot onto the grid’s cube nodes with high accuracy.', image: img('/images/rooty frc robot shooter assembly.png') },
   { name: 'Big Stick', desc: "A carbon fiber rod that extends the robot's perimeter to allow farther shots, reducing cycle times during competition.", image: img('/images/rooty frc robot stick.png') },
 ]
 

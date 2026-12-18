@@ -26,9 +26,9 @@ const gallery = [
 ]
 
 const specs = [
-  { value: 'Double Wishbone', label: 'Suspension Type (F&R)' },
+  { value: 'Wishbone / Trailing Arm', label: 'Suspension Type (F/R)' },
   { value: 'Lotus Shark', label: 'Kinematics Verification' },
-  { value: '4 Iterations', label: 'Design Versions' },
+  { value: '3 Versions', label: 'Design Iterations' },
   { value: 'Roll & Pitch IC', label: 'Geometry Basis' },
 ]
 
@@ -40,7 +40,7 @@ export default function BajaMasterSketch() {
         backTo="/baja/2025-26"
         backLabel="2025–26 car"
         tag="SAE Baja · Suspension Design"
-        title="Master Sketch"
+        title="Vehicle Master Sketch"
         heroImage={img('/images/car mastersketch v3.png')}
         software={['SolidWorks CAD', 'Lotus Shark']}
         roles={['Vehicle Dynamics Lead']}
@@ -52,7 +52,7 @@ export default function BajaMasterSketch() {
             <div className="project-section">
               <h3>Engineering Challenge</h3>
               <p>
-                Every downstream suspension component, control arms, hubs, uprights, tie rods , 
+                Every downstream suspension component, control arms, hubs, uprights, tie rods, 
                 gets its geometry from a single source: the master sketch. If the roll centers,
                 instantaneous centers, or hardpoint locations are wrong here, they are wrong
                 everywhere. The challenge is defining a suspension geometry that achieves manageable
@@ -89,13 +89,13 @@ export default function BajaMasterSketch() {
             <div className="project-section">
               <div className="decision-grid">
                 <div className="decision-card">
-                  <div className="decision-card-title">Suspension Type, Double Wishbone F&amp;R</div>
+                  <div className="decision-card-title">Suspension Type, Double Wishbone Front, Semi-Trailing Arm Rear</div>
                   <p className="decision-card-body">
-                    <span className="decision-chose"><strong>Chose</strong>Double wishbone front and rear.</span>
-                    <span className="decision-rejected"><strong>Rejected</strong>trailing arm or MacPherson alternatives.</span>
+                    <span className="decision-chose"><strong>Chose:</strong> double wishbone front, semi-trailing arm rear.</span>
+                    <span className="decision-rejected"><strong>Rejected:</strong> MacPherson alternatives.</span>
                     Double wishbone gives independent control of roll center height and camber curve
                     through upper and lower arm length and angle, the only geometry that allows
-                    fine-tuning the handling balance SAE Baja off-road conditions demand.
+                    fine-tuning the handling balance that SAE Baja off-road conditions demand.
                   </p>
                 </div>
                 <div className="decision-card">
@@ -134,7 +134,7 @@ export default function BajaMasterSketch() {
               <p>
                 V1 established the double wishbone geometry front and rear with initial hardpoint
                 estimates. It intentionally omitted some geometry variables to allow rapid
-                visualization of suspension travel behavior early in the design cycle, the goal
+                visualization of suspension travel behavior early in the design cycle. The goal
                 was confirming the basic kinematic concept was feasible before committing to full
                 parameter definition. The Lotus Shark input from V1 revealed that the initial
                 roll center height was too low at the rear, producing handling imbalance.
@@ -186,7 +186,7 @@ export default function BajaMasterSketch() {
               <p>
                 V3 is the current release, incorporating all geometry variables and the final
                 hardpoint positions verified in Lotus Shark. Adjustments from V2 were driven by
-                component packaging constraints, specifically rear hub motor clearances and
+                component packaging constraints, specifically rear hub clearances and
                 chassis tube interference, that only became visible once downstream component
                 design began. V3 is the geometry all control arm, hub, and upright designs are
                 built from.

@@ -63,6 +63,8 @@ const headCell = {
 
 function Table({ columns, rows }) {
   return (
+    <>
+    <p className="scroll-hint" aria-hidden="true">Scroll sideways for the full table →</p>
     <div style={{ overflowX: 'auto', border: '1px solid var(--card-border)', borderRadius: 'var(--radius-sm)', background: 'var(--card-bg)', marginTop: 16 }}>
       <table style={{ width: '100%', minWidth: 480, borderCollapse: 'collapse', fontSize: 'var(--step-body)' }}>
         <thead>
@@ -93,6 +95,7 @@ function Table({ columns, rows }) {
         </tbody>
       </table>
     </div>
+    </>
   )
 }
 

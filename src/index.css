@@ -2277,3 +2277,12 @@ img.zoomable:active { transform: scale(0.99); }
 .project-section a.project-card-anchor, .project-section a.project-card-anchor * { text-decoration: none; color: inherit; }
 .project-section .project-card-anchor .project-card-title { color: var(--ink); }
 .project-section .project-card-anchor .project-card-desc { color: var(--ink-soft); }
+
+/* Keyboard users can jump past the nav; hidden until focused */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; background: var(--ink); color: var(--ink-on-plate); font-weight: 800; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+
+/* Wide tables scroll sideways on phones; say so */
+.scroll-hint { display: none; }
+@media (max-width: 640px) { .project-section .scroll-hint, .scroll-hint { display: block; margin: 12px 0 6px; font-size: 0.8125rem; color: var(--ink-soft); } }

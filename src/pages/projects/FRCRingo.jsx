@@ -42,7 +42,7 @@ export default function FRCRingo() {
         <div id="overview" className="project-section">
           <h3>Overview</h3>
           <p>
-            Ringo was the first robot built for the 2024 game season. Focused on scoring in the hub
+            Ringo was the first robot built for the 2024 game season. Focused on scoring in the speaker
             and amp, it introduced a combined shooter-intake mechanism and a dedicated amp scoring arm.
           </p>
         </div>

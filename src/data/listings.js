@@ -36,7 +36,7 @@ export const industry = [
 export const research = [
   {
     image: img('/images/heated bed crossbar bending failure.jpg'),
-    title: 'Swarm Manufacturing, Hotswappable Heated Bed',
+    title: 'Hot-Swappable Heated Bed',
     description: 'UT SiDi Lab: custom resistive PCB heated bed with scissor-lift mechanism for Swarm 3D manufacturing.',
     to: '/industry/swarm-heated-bed',
     tag: 'UT SiDi Lab · 2024 – Present',
@@ -45,7 +45,7 @@ export const research = [
   },
   {
     image: img('/images/UR5E.jpg'),
-    title: 'Swarm Manufacturing, Extruder',
+    title: 'Swarm Extruder End Effector',
     description: 'UT SiDi Lab: custom extruder design for the UR5E robotic arm converted into a 3D printer.',
     to: '/industry/swarm-extruder',
     result: 'Validated with a successful live print test',
@@ -67,10 +67,10 @@ export const team = [
     // Portrait shot, keep the airborne car in frame
     imageStyle: { objectPosition: 'center 60%' },
     title: "SAE Longhorn Baja Racing",
-    description: 'Suspension design lead and co-founder. Designed a single-seater off-road competition car from scratch for SAE Baja.',
+    description: 'Co-founder, Co-Captain and Vehicle Dynamics Lead. EJH-412 raced in 2025–26; Theseus, the second car, is in development.',
     to: '/baja',
-    result: 'Passed tech inspection · finished 65th of 83',
-    inProgress: true,
+    result: 'EJH-412 passed tech inspection · finished 65th of 83',
+    tag: 'Car 2 in progress',
   },
   {
     image: img('/images/guad pod.png'),
